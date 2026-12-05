@@ -16,7 +16,7 @@ const LensContext = createContext<{ open: (id: string) => void; number: (id: str
 
 export function Cites({ ids }: { ids: string[] }) {
   const { open, number } = useContext(LensContext);
-  const unique = Array.from(new Set(ids)).filter((id) => number(id) > 0);
+  const unique = Array.from(new Set(ids)).filter((id) => number(id) > 0).sort((a, b) => number(a) - number(b));
   if (unique.length === 0) return null;
   return (
     <span className="cites">
@@ -296,7 +296,9 @@ function ComparisonMatrix({ brief }: { brief: Brief }) {
           </tbody>
         </table>
       </div>
-      <p className="fine-print">&ldquo;Not verified&rdquo; means the retrieved sources did not support a statement for that cell.</p>
+      {rows.some((row) => row.cells.some((cell) => cell.value === NOT_VERIFIED)) ? (
+        <p className="fine-print">&ldquo;Not verified&rdquo; means the retrieved sources did not support a statement for that cell.</p>
+      ) : null}
       <SectionFeedback brief={brief} target="comparison" />
     </section>
   );

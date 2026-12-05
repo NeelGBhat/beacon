@@ -1,6 +1,11 @@
-# Progress
+# Progress (in order; session ran 15:21 to about 16:00 PST, 2026-12-05)
 
-- 15:21 Audit complete. Branch `horizon-completion` created from `d8505b6`.
-- 15:30 Domain contract, engine, API route written. Legacy Ollama, Tavily and Gemini pipelines removed.
-- 15:35 UI routes, brief view, Evidence Lens, library, schedules, preferences written.
-- 15:38 45 unit and integration tests passing. Waiting on curated samples.
+- Audit complete. Branch `horizon-completion` created from `d8505b6`.
+- Domain contract, engine, API route written. Legacy Ollama, Tavily and Gemini pipelines removed.
+- UI routes, brief view, Evidence Lens, library, schedules, preferences written.
+- 45 unit and integration tests passing. Waiting on curated samples.
+- Six samples complete and validated (four converted with corrections, two new).
+- Visual QA pass 1 (hierarchy, tokens, mobile nav). 77 unit tests pass.
+- Production build pass. e2e 21/21 after fixing port collision and a message bug.
+- Deployed to https://horizon-research-kappa.vercel.app; e2e 21/21 against production.
+- Visual QA pass 2 (citation order, matrix note). Docs, push and ZIP.

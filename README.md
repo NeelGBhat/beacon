@@ -4,7 +4,7 @@
 
 Horizon is a research workstation for product managers. Pick one of six research types, describe the scope, and Horizon searches public sources, writes a structured brief from that evidence only, and links every finding to the source that supports it.
 
-Academic prototype. Public demo: __DEMO_URL__
+Academic prototype. Public demo: https://horizon-research-kappa.vercel.app
 
 ## The six research types
 
