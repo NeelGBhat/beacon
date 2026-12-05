@@ -147,7 +147,7 @@ test("errors keep the user's input and allow retry", async ({ page }) => {
   await page.goto("/research/industry");
   await fillRequired(page, "industry");
   await page.getByRole("button", { name: /Generate brief/ }).click();
-  await expect(page.getByRole("alert")).toContainText("could not be completed");
+  await expect(page.getByRole("alert").filter({ hasText: "could not be completed" })).toBeVisible();
   await expect(page.getByLabel("Industry or market", { exact: false })).toHaveValue("Electric vehicles");
   await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
 });

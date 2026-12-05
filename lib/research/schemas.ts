@@ -17,8 +17,9 @@ const text = (max = MAX_FIELD_LENGTH) =>
 
 const optionalText = text().optional().default("");
 
+// Missing and blank values both get the same plain message.
 const requiredText = (label: string) =>
-  text().pipe(z.string().min(2, `Enter ${label.toLowerCase()}.`));
+  z.string().optional().default("").pipe(text()).pipe(z.string().min(2, `Enter ${label}.`));
 
 const list = text(300).transform((value) =>
   value
@@ -110,7 +111,7 @@ export function parseResearchInput(
     if (!errors[field]) {
       errors[field] =
         issue.code === "invalid_type" && field !== "form"
-          ? `Enter ${RESEARCH_CONFIG[type].fields.find((f) => f.name === field)?.label.toLowerCase() ?? field}.`
+          ? `Check ${RESEARCH_CONFIG[type].fields.find((f) => f.name === field)?.label.toLowerCase() ?? field}.`
           : issue.message;
     }
   }
