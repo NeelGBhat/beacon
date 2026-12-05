@@ -1,0 +1,327 @@
+{
+  "id": "sample-opportunity",
+  "type": "opportunity",
+  "title": "Research workflows for small product teams",
+  "createdAt": "2026-12-05T12:00:00.000Z",
+  "scope": {
+    "area": "Research workflows for small product teams",
+    "users": "Product managers at startups"
+  },
+  "mode": "sample",
+  "summary": "Product teams report too little time for strategy and analysis, and research is increasingly run by people who are not researchers, including product managers. Survey evidence shows research demand rising faster than the support available to non-researchers, and low trust in AI-generated findings. Established tools mostly serve organisations with their own feedback data and research functions, and their small-team offers are new or sales-led. None of the evidence isolates startup PMs, so the opportunities below are hypotheses to test, not proven demand.",
+  "keyFindings": [
+    {
+      "text": "In Atlassian's survey of more than 1,000 product professionals, 49% of teams said they lack time for strategic planning, roadmap development or deep analysis.",
+      "sourceIds": ["S1", "S2"],
+      "kind": "fact"
+    },
+    {
+      "text": "In Maze's 2026 survey of nearly 500 researchers, designers and product professionals, 39% said product managers are conducting user research, and 66% reported increased demand for research, up from nearly 55% a year earlier.",
+      "sourceIds": ["S4"],
+      "kind": "fact"
+    },
+    {
+      "text": "Trust in AI output is a live concern: 91% of researchers in the User Interviews 2025 survey worry about accuracy and hallucinations, and an interview study found product managers often overestimated AI capabilities.",
+      "sourceIds": ["S5", "S6"],
+      "kind": "fact"
+    },
+    {
+      "text": "Existing tools are moving toward small teams but have not settled there. Dovetail lists a 5-user Bronze plan for startups and small teams at $4,800 a year plus credits, marked as coming soon, and Productboard's AI agent ships with its Business and Enterprise plans.",
+      "sourceIds": ["S7", "S8"],
+      "kind": "fact"
+    },
+    {
+      "text": "The possible gap is a lightweight, evidence-traceable research workflow for PMs who have no researcher. Whether startup PMs will pay for it, or find general AI research tools good enough, is untested.",
+      "sourceIds": ["S9"],
+      "kind": "hypothesis"
+    }
+  ],
+  "sections": [
+    {
+      "id": "problem",
+      "heading": "Customer problem",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Product teams say they lack time for strategic planning, roadmap work and data analysis, which Atlassian says leaves many unable to connect their work to business outcomes. AI tools save time on routine tasks and documentation but, by Atlassian's account, not yet on prioritisation, planning or advanced analytics.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "For a startup PM without a researcher, this means research competes directly with delivery work, and is likely the first task to be cut or rushed.",
+          "sourceIds": [],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "segments",
+      "heading": "Affected customer segments",
+      "format": "list",
+      "points": [
+        {
+          "text": "Non-researchers running studies: Maze respondents report product managers (39%), market researchers (35%) and marketers (23%) conducting user research.",
+          "sourceIds": ["S4"],
+          "kind": "fact"
+        },
+        {
+          "text": "Product teams under time pressure across company sizes, as surveyed by Atlassian in the US and Europe.",
+          "sourceIds": ["S1", "S2"],
+          "kind": "fact"
+        },
+        {
+          "text": "PMs at seed and Series A startups who own discovery without research operations are likely the most exposed segment, but no source here measures them separately.",
+          "sourceIds": [],
+          "kind": "hypothesis"
+        }
+      ]
+    },
+    {
+      "id": "unmet-needs",
+      "heading": "Evidence of unmet needs",
+      "format": "list",
+      "points": [
+        {
+          "text": "Support for non-researchers lags demand: 61% of organisations provide research tools and templates, 49% have research repositories, 46% offer training, and 13% offer no resources at all.",
+          "sourceIds": ["S4"],
+          "kind": "fact"
+        },
+        {
+          "text": "Evidence-based decisions are not the norm. Only 31% of organisations prioritise rapid experimentation, and Atlassian's 2027 research reports that gut instinct still overrides customer data.",
+          "sourceIds": ["S2", "S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "More than half (54%) of researchers do not track research impact numerically, which makes it hard for small teams to show that research changed a decision.",
+          "sourceIds": ["S5"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "signals",
+      "heading": "Market signals",
+      "format": "list",
+      "points": [
+        {
+          "text": "AI use in research is now common: 69% of Maze respondents use AI in at least some research projects, and 80% of User Interviews respondents use AI, up 24 points in a year.",
+          "sourceIds": ["S4", "S5"],
+          "kind": "fact"
+        },
+        {
+          "text": "Vendors are packaging AI research features for product teams, including Dovetail's planned small-team plan and Productboard's Spark agent.",
+          "sourceIds": ["S7", "S8"],
+          "kind": "fact"
+        },
+        {
+          "text": "Rising demand plus thin enablement suggests room for a product that teaches method while doing the work, though these signals come from larger organisations.",
+          "sourceIds": ["S4"],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "solutions",
+      "heading": "Existing solutions and substitutes",
+      "format": "list",
+      "points": [
+        {
+          "text": "Dovetail positions itself as a customer context layer built from calls, tickets, surveys and interviews. Its Bronze plan for up to 5 users is listed at $4,800 a year plus credits at 15 cents each and is marked as coming soon.",
+          "sourceIds": ["S7"],
+          "kind": "fact"
+        },
+        {
+          "text": "Productboard Spark, an AI agent for feedback analysis and specifications, is standard on new Business and Enterprise workspaces, both of which are sold through a demo or sales contact.",
+          "sourceIds": ["S8"],
+          "kind": "fact"
+        },
+        {
+          "text": "General AI research tools are a low-cost substitute. Perplexity Deep Research runs dozens of searches and reads hundreds of sources to produce a report in 2 to 4 minutes, with free access subject to daily limits.",
+          "sourceIds": ["S9"],
+          "kind": "fact"
+        },
+        {
+          "text": "Repository tools depend on a team already having customer data to load, while general AI tools are fast but cite the open web rather than the team's own evidence. Neither directly addresses the trust gap PMs face.",
+          "sourceIds": ["S5", "S7", "S9"],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "heading": "Risks and unknowns",
+      "format": "list",
+      "points": [
+        {
+          "text": "Product managers may overestimate what AI can do, which could make a fully automated research tool risky if users accept weak findings.",
+          "sourceIds": ["S6"],
+          "kind": "fact"
+        },
+        {
+          "text": "Startup PMs may accept free general AI tools and lower rigour, limiting willingness to pay for a dedicated workflow.",
+          "sourceIds": [],
+          "kind": "hypothesis"
+        },
+        {
+          "text": "Incumbents moving down-market, as Dovetail's small-team plan suggests, could close the gap before a new product gains traction.",
+          "sourceIds": ["S7"],
+          "kind": "analysis"
+        }
+      ]
+    }
+  ],
+  "figures": [],
+  "comparison": { "columns": [], "rows": [] },
+  "opportunities": [
+    {
+      "title": "Evidence-linked research briefs for PMs without researchers",
+      "who": "Product managers at seed to Series B startups who run discovery themselves, with no dedicated researcher or research operations support.",
+      "problem": "They need to turn scattered public and customer evidence into a decision quickly, but have little time for analysis and no one to check their method.",
+      "whyInsufficient": "Repository tools such as Dovetail and Productboard are built around a team's own feedback data and are priced or sold for established teams. General AI research tools are fast, but researchers widely distrust the accuracy of AI output.",
+      "evidence": "49% of product teams lack time for planning and analysis (Atlassian). 39% of Maze respondents say PMs conduct user research. 91% of researchers worry about AI accuracy and hallucinations (User Interviews).",
+      "sourceIds": ["S1", "S2", "S4", "S5", "S7", "S9"],
+      "unknowns": "How many hours startup PMs spend on research each week, whether PMs share researchers' accuracy concerns, and what they would pay.",
+      "nextStep": "Interview eight startup PMs, review the last research output each produced, and record time spent and how claims were checked."
+    },
+    {
+      "title": "Method guardrails for non-researchers running studies",
+      "who": "PMs and founders at small companies who write their own interview guides and surveys.",
+      "problem": "Research demand is rising and more non-researchers are running studies, but fewer than half of organisations offer training or dedicated research support.",
+      "whyInsufficient": "In larger companies, enablement comes from a research team. Small teams have none, and tools offer templates rather than feedback on the quality of a specific study.",
+      "evidence": "66% of Maze respondents report increased research demand, 46% of organisations offer training, and 13% offer no support for non-researchers. An interview study found PMs often overestimated AI capabilities.",
+      "sourceIds": ["S4", "S6"],
+      "unknowns": "Whether startup PMs see method quality as a problem at all, and whether flagged issues change what they do.",
+      "nextStep": "Have an experienced researcher audit five PM-written interview guides and count method issues per guide."
+    },
+    {
+      "title": "A decision trail linking research to roadmap choices",
+      "who": "Small product teams that report to founders or investors and must justify what they build.",
+      "problem": "Decisions often rest on instinct, and teams rarely record which evidence changed a decision.",
+      "whyInsufficient": "Roadmap tools that link feedback to features target Business and Enterprise plans, and most researchers do not measure research impact numerically.",
+      "evidence": "Atlassian's 2027 research reports that gut instinct still overrides customer data. 54% of researchers do not track research impact numerically. Only 31% of organisations prioritise rapid experimentation.",
+      "sourceIds": ["S2", "S3", "S5", "S8"],
+      "unknowns": "Whether founders want this record, and whether it is a standalone product or a feature of an existing tool.",
+      "nextStep": "Run a concierge test with three teams, keeping a decision log for four weeks and asking founders whether they used it."
+    }
+  ],
+  "takeaways": [
+    {
+      "action": "Run problem interviews with eight PMs at seed and Series A startups that have no dedicated researcher, and ask each to log research hours for one week.",
+      "rationale": "Surveys show time pressure and PMs doing research, but none isolate startups. A time log gives a first baseline for the problem's size.",
+      "sourceIds": ["S1", "S4"],
+      "priority": "high"
+    },
+    {
+      "action": "Give five PMs a general AI research report and an evidence-linked brief on the same question, and count how many claims each can verify within ten minutes.",
+      "rationale": "Accuracy is the main stated concern with AI output, and PMs may overestimate AI. This tests whether traceable evidence changes trust.",
+      "sourceIds": ["S5", "S6", "S9"],
+      "priority": "high"
+    },
+    {
+      "action": "Publish a landing page with a self-serve small-team price and measure sign-up intent from startup PM communities.",
+      "rationale": "The nearest small-team offer, Dovetail Bronze, is listed at $4,800 a year and not yet available, so willingness to pay below that point is unknown.",
+      "sourceIds": ["S7"],
+      "priority": "medium"
+    },
+    {
+      "action": "Ask an experienced researcher to audit five PM-written interview guides and record the number and type of method issues.",
+      "rationale": "Enablement for non-researchers is thin, and this shows whether method guidance is a real need before building it.",
+      "sourceIds": ["S4"],
+      "priority": "medium"
+    }
+  ],
+  "limitations": [
+    "No source isolates product managers at startups. The Atlassian and Maze samples span company sizes, and the User Interviews sample is mainly researchers.",
+    "Most surveys come from vendors that sell product or research tools, which may frame problems around what their products address.",
+    "Tool pricing and features change quickly and were captured on 5 December 2026. Dovetail's Bronze plan was marked as coming soon.",
+    "Secondary write-ups of the same survey can disagree. Atlassian reports about two hours a day saved with AI, while a Mind the Product summary reports 10 to 60 minutes."
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "The State of Product in 2026: Navigating Change, Challenge, and Opportunity",
+      "url": "https://www.atlassian.com/blog/announcements/state-of-product-2026",
+      "publisher": "Atlassian",
+      "publishedDate": "2025-09-03",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Nearly half of product teams don’t have enough time for strategic planning, roadmap development, or even data analysis. This leaves many teams “flying blind,” unable to connect their work to business outcomes or make informed decisions.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S2",
+      "title": "Four things we learned from Atlassian’s State of Product 2026",
+      "url": "https://www.mindtheproduct.com/inside-atlassians-state-of-product-2026-key-takeaways/",
+      "publisher": "Mind the Product",
+      "publishedDate": "2025-09-22",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Product managers are expected to lead, but 49% of the teams surveyed reported insufficient time for strategic planning, roadmap development, or deep analysis.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S3",
+      "title": "The State of Product 2027",
+      "url": "https://www.atlassian.com/software/jira/product-discovery/resources/state-of-product-2027",
+      "publisher": "Atlassian",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Gut instinct still overrides customer data. Stronger feedback processes are helping teams make evidence-based product bets.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S4",
+      "title": "The Future of User Research Report 2026: Trends & Insights",
+      "url": "https://maze.co/blog/future-user-research-2026/",
+      "publisher": "Maze",
+      "publishedDate": "2026-03-11",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "In last year’s report, nearly 55% of participants said demand had increased; this year, that climbed to 66%. That demand is no longer concentrated in research teams. It has spread across the organization: 39% say product managers are conducting user research",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S5",
+      "title": "The State of User Research 2025",
+      "url": "https://www.userinterviews.com/state-of-user-research-2025-report",
+      "publisher": "User Interviews",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "And for valid reasons: 91% of researchers worry about output accuracy and hallucinations, while 63% fear AI could devalue human insight and critical thinking.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S6",
+      "title": "The Emerging Use of GenAI for UX Research in Software Development: Challenges and Opportunities",
+      "url": "https://arxiv.org/abs/2512.15944v1",
+      "publisher": "arXiv",
+      "publishedDate": "2025-12-17",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "UX researchers expressed limited trust in AI-generated results, while product managers often overestimated AI capabilities, amplifying organizational pressures to accelerate research within agile workflows.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S7",
+      "title": "Pricing | Dovetail One",
+      "url": "https://dovetail.com/pricing/",
+      "publisher": "Dovetail",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Bronze For startups and small teams to turn customer feedback into business outcomes. 5 users Coming soon What’s included $4,800 a year for the platform, plus credits at 15c each",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S8",
+      "title": "Productboard Plans & Pricing",
+      "url": "https://www.productboard.com/pricing/",
+      "publisher": "Productboard",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Spark is currently available as standard for all new Business and Enterprise Productboard workspaces.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S9",
+      "title": "Introducing Perplexity Deep Research",
+      "url": "https://www.perplexity.ai/hub/blog/introducing-perplexity-deep-research",
+      "publisher": "Perplexity",
+      "publishedDate": "2025-02-14",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "When you ask a Deep Research question, Perplexity performs dozens of searches, reads hundreds of sources, and reasons through the material to autonomously deliver a comprehensive report.",
+      "excerptKind": "curated"
+    }
+  ]
+}

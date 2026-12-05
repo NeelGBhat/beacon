@@ -1,0 +1,352 @@
+{
+  "id": "sample-industry",
+  "type": "industry",
+  "title": "Wearable health technology: global industry brief",
+  "createdAt": "2026-12-05T12:00:00.000Z",
+  "scope": { "market": "Wearable health technology", "geography": "Global" },
+  "mode": "sample",
+  "summary": "Wearable health technology sits inside a large and growing device market, but headline size estimates range from about $19 billion to $117 billion for 2024 because analysts define the category differently. Apple, Xiaomi, Huawei and Samsung lead overall shipments, while specialists such as Oura lead newer form factors like smart rings. Value is moving from raw sensor readings toward interpreted daily scores and paid software. The main constraints are the line between wellness and medical claims, clinician trust and consumer privacy concerns.",
+  "keyFindings": [
+    {
+      "text": "Market size depends on scope. GlobalData puts the broad wearable technology industry at $117.4 billion in 2024, while Grand View Research sizes the IoT wearable device market at USD 18.8 billion for the same year.",
+      "sourceIds": ["S1", "S2"],
+      "kind": "fact"
+    },
+    {
+      "text": "Apple led global wearable shipments in Q2 2026 with 15.5% share, yet Oura held 67.0% of smart ring shipments, so specialists can lead a new form factor while ecosystem players lead the overall market.",
+      "sourceIds": ["S3"],
+      "kind": "fact"
+    },
+    {
+      "text": "Growth is coming from newer form factors. In Q2 2026 IDC recorded ring shipments up 37.6% and glasses up 54.0% year over year, while smartwatches fell 4.2%.",
+      "sourceIds": ["S3"],
+      "kind": "fact"
+    },
+    {
+      "text": "Trust is a product requirement. FDA policy separates general wellness software from disease-related claims, and in Deloitte's 2021 survey 40% of smartwatch or fitness tracker owners said they were concerned about the privacy of their data.",
+      "sourceIds": ["S4", "S5"],
+      "kind": "fact"
+    }
+  ],
+  "sections": [
+    {
+      "id": "market-size",
+      "heading": "Market size and growth",
+      "format": "prose",
+      "points": [
+        {
+          "text": "GlobalData values the global wearable technology industry at $117.4 billion in 2024 and forecasts $232.2 billion by 2030, with hearables and smartwatches as the main growth drivers and health monitoring and AI tools supporting demand.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "Grand View Research estimates the global IoT wearable device market at USD 18.8 billion in 2024, rising to USD 37.3 billion by 2030 at a 9.8% CAGR from 2025 to 2030.",
+          "sourceIds": ["S2"],
+          "kind": "fact"
+        },
+        {
+          "text": "The two figures should not be compared directly. Grand View counts connected devices across healthcare, fitness, consumer and industrial uses, and names industrial IoT as its largest end use in 2024. Neither estimate isolates health wearables, so both are context rather than a serviceable market.",
+          "sourceIds": ["S1", "S2"],
+          "kind": "analysis"
+        },
+        {
+          "text": "Unit demand is still growing slowly: IDC reports about 148 million wearables shipped worldwide in Q2 2026, up 2.7% year over year.",
+          "sourceIds": ["S3"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "players",
+      "heading": "Major players",
+      "format": "list",
+      "points": [
+        {
+          "text": "By Q2 2026 shipments across all wearables, including earwear, Apple led with 15.5% share, followed by Xiaomi at 11.7%, Huawei at 10.9% and Samsung at 6.8%.",
+          "sourceIds": ["S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "Apple and Samsung build health features into smartwatch ecosystems. Apple's November 2024 paper describes the heart rate and calorie measurement behind its heart health and fitness features, and Samsung markets AI-generated Energy Score and Wellness Tips on Galaxy Watch7.",
+          "sourceIds": ["S6", "S7"],
+          "kind": "fact"
+        },
+        {
+          "text": "Oura specializes in smart rings sold with a membership that turns body signals into guidance, and IDC credits it with 67.0% of ring shipments in Q2 2026.",
+          "sourceIds": ["S8", "S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "WHOOP frames its product around a daily recovery percentage, color coded green, yellow or red and calculated from HRV, resting heart rate, sleep performance and respiratory rate.",
+          "sourceIds": ["S9"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "customers",
+      "heading": "Customers and buyers",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Deloitte's 2021 Connectivity and Mobile Trends survey found that 39% of respondents owned a smartwatch. Fitness and weight loss were historically the most common uses, with health monitoring growing.",
+          "sourceIds": ["S5"],
+          "kind": "fact"
+        },
+        {
+          "text": "Deloitte separates smartwatches bought by consumers from medical-grade wearables, often smart patches, that health care professionals prescribe.",
+          "sourceIds": ["S5"],
+          "kind": "fact"
+        },
+        {
+          "text": "That split matters for product strategy. Employers, insurers and care providers judge consent, data handling and clinical evidence differently from a consumer buying a device for personal use.",
+          "sourceIds": [],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "trends",
+      "heading": "Market and industry trends",
+      "format": "list",
+      "points": [
+        {
+          "text": "GlobalData expects smart glasses to be the fastest-growing segment through 2030 and smart rings to gain traction, potentially displacing traditional fitness trackers.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "IDC data points the same way: in Q2 2026 rings rose 37.6% to 0.8% of shipments and glasses grew 54.0% to 1.7%, while smartwatches fell 4.2% to a 25.0% share.",
+          "sourceIds": ["S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "Products increasingly lead with an interpreted daily score rather than raw metrics: Oura's Readiness and Sleep Scores, WHOOP's recovery percentage and Samsung's Energy Score.",
+          "sourceIds": ["S8", "S9", "S7"],
+          "kind": "fact"
+        },
+        {
+          "text": "This moves more of the value into software and subscriptions, which makes ongoing engagement as important as the sensor hardware.",
+          "sourceIds": ["S8"],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "competition",
+      "heading": "Competitive dynamics",
+      "format": "prose",
+      "points": [
+        {
+          "text": "GlobalData's analyst expects companies with strong hardware and software ecosystems, such as Apple and Samsung, to be better positioned over the next three to five years. Samsung entered the smart ring market in 2024.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "Standalone AI devices such as the Humane AI Pin and Rabbit R1 struggled because they duplicated smartphone and smartwatch functions, and GlobalData expects AI features to be added to existing devices instead.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "Specialists compete on depth of interpretation and form factor rather than breadth. Oura's lead in rings shows that this can work in a sub-category even while ecosystem players dominate total shipments.",
+          "sourceIds": ["S3"],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "heading": "Challenges and risks",
+      "format": "list",
+      "points": [
+        {
+          "text": "FDA's January 2026 general wellness guidance restates that software intended for a healthy lifestyle and unrelated to the diagnosis, cure, mitigation, prevention or treatment of a disease is not a device. Oura, for example, labels its Health Radar features as general wellness only.",
+          "sourceIds": ["S4", "S8"],
+          "kind": "fact"
+        },
+        {
+          "text": "Privacy is a purchase barrier: 40% of smartwatch or fitness tracker owners in Deloitte's 2021 survey were concerned about data privacy, rising to 60% among owners who use them only for health tracking.",
+          "sourceIds": ["S5"],
+          "kind": "fact"
+        },
+        {
+          "text": "Clinical adoption lags. Only 10% of physicians in Deloitte's survey had integrated patient wearable data into electronic health records, and some doubt consumer device accuracy because mass screening produces false positives.",
+          "sourceIds": ["S5"],
+          "kind": "fact"
+        },
+        {
+          "text": "Battery life, sensor accuracy across different bodies and activities, and keeping a subscription valuable after the novelty fades remain practical constraints for every vendor.",
+          "sourceIds": [],
+          "kind": "analysis"
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "label": "Wearable technology industry value",
+      "value": "117.4",
+      "unit": "USD billion (2024)",
+      "scope": "Global wearable technology, GlobalData",
+      "sourceIds": ["S1"]
+    },
+    {
+      "label": "Wearable technology industry forecast",
+      "value": "232.2",
+      "unit": "USD billion (2030)",
+      "scope": "Global wearable technology, GlobalData",
+      "sourceIds": ["S1"]
+    },
+    {
+      "label": "IoT wearable device market size",
+      "value": "18.8",
+      "unit": "USD billion (2024)",
+      "scope": "Global IoT wearable devices, all end uses, Grand View Research",
+      "sourceIds": ["S2"]
+    },
+    {
+      "label": "IoT wearable device market forecast",
+      "value": "37.3",
+      "unit": "USD billion (2030)",
+      "scope": "Global IoT wearable devices, all end uses, Grand View Research",
+      "sourceIds": ["S2"]
+    },
+    {
+      "label": "IoT wearable device growth rate",
+      "value": "9.8",
+      "unit": "% CAGR (2025 to 2030)",
+      "scope": "Global IoT wearable devices, all end uses, Grand View Research",
+      "sourceIds": ["S2"]
+    },
+    {
+      "label": "Oura share of smart ring shipments",
+      "value": "67.0",
+      "unit": "% of ring units (Q2 2026)",
+      "scope": "Global wearable device shipments, IDC",
+      "sourceIds": ["S3"]
+    }
+  ],
+  "comparison": { "columns": [], "rows": [] },
+  "opportunities": [],
+  "takeaways": [
+    {
+      "action": "Define the serviceable market for the specific health wearable segment you target before quoting a headline market size.",
+      "rationale": "The $117.4 billion and USD 18.8 billion estimates for 2024 measure different categories, and neither isolates health use, so either figure alone would mislead a business case.",
+      "sourceIds": ["S1", "S2"],
+      "priority": "high"
+    },
+    {
+      "action": "Review every health claim in onboarding, store listings and in-app copy against the FDA general wellness policy before launch.",
+      "rationale": "The policy only covers software unrelated to diagnosing or treating disease, and established vendors such as Oura explicitly label monitoring features as general wellness.",
+      "sourceIds": ["S4", "S8"],
+      "priority": "high"
+    },
+    {
+      "action": "Test whether a single daily readiness or recovery score improves 30-day retention before adding new sensor metrics.",
+      "rationale": "Oura, WHOOP and Samsung all lead with an interpreted daily score, which suggests interpretation is where products compete; the retention effect has not been validated here.",
+      "sourceIds": ["S8", "S9", "S7"],
+      "priority": "medium"
+    },
+    {
+      "action": "Put data-sharing consent and export controls in the setup flow and measure opt-in and drop-off rates.",
+      "rationale": "Four in ten smartwatch or fitness tracker owners in Deloitte's survey were concerned about data privacy, and the share was higher among health-focused users.",
+      "sourceIds": ["S5"],
+      "priority": "medium"
+    }
+  ],
+  "limitations": [
+    "Market sizes come from public summaries of paid analyst reports; their methods and segment definitions were not reviewed.",
+    "Deloitte's survey data dates from 2021 and its usage figures reflect US consumers, so current ownership and attitudes may differ.",
+    "IDC shares are shipment-based for a single quarter (Q2 2026) and include earwear, so they do not show revenue or health-specific devices.",
+    "Vendor capabilities come from company pages and a 2022 WHOOP article, which describe products as marketed rather than independently tested."
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Wearable tech to become $232 billion industry by 2030, forecasts GlobalData",
+      "url": "https://www.globaldata.com/media/strategic-intelligence/wearable-tech-to-become-232-billion-industry-by-2030-forecasts-globaldata/",
+      "publisher": "GlobalData",
+      "publishedDate": "2026-02-09",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "The wearable tech industry was worth $117.4 billion in 2024 and is forecast to reach $232.2 billion by 2030, with hearables and smartwatches as key growth drivers, supported by strong demand for health monitoring and artificial intelligence (AI) tools",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S2",
+      "title": "IoT Wearable Device Market (2025 - 2030) Size, Share & Trends Analysis Report",
+      "url": "https://www.grandviewresearch.com/industry-analysis/iot-wearable-device-market-report",
+      "publisher": "Grand View Research",
+      "publishedDate": "April 2025",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "The global IoT wearable device market size was valued at USD 18.8 billion in 2024 and is projected to grow from USD 27.9 billion in 2026 to USD 37.3 billion by 2030, at a CAGR of 9.8% from 2025 to 2030.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S3",
+      "title": "Wearable Devices Market Insights: Worldwide Wearable Device Market, Q2 2026",
+      "url": "https://www.idc.com/promo/wearablevendor/vendor",
+      "publisher": "IDC",
+      "publishedDate": "2026-10-29",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Category leadership varied widely. Apple led earwear with 17.2% share. Huawei topped smartwatches with 18.8%, ahead of Apple at 17.2%. Xiaomi dominated wrist bands with 45.9%. Meta controlled 78.4% of glasses, and Oura held 67.0% of rings.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S4",
+      "title": "General Wellness: Policy for Low Risk Devices",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-wellness-policy-low-risk-devices",
+      "publisher": "U.S. Food and Drug Administration",
+      "publishedDate": "January 2026",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Section 520(o)(1)(B) of the FD&C Act, states that software that is intended \"for maintaining or encouraging a healthy lifestyle and is unrelated to the diagnosis, cure, mitigation, prevention, or treatment of a disease or condition\" is not a device under section 201(h) of the FD&C Act.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S5",
+      "title": "Wearable technology in health care: Getting better all the time",
+      "url": "https://www.deloitte.com/content/dam/insights/articles/2024/glob164601_wearable-healthcare/di-wearable-healthcare.pdf",
+      "publisher": "Deloitte Insights",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Forty percent of smartwatch or fitness tracker owners are concerned about the privacy of data these devices collect, according to Deloitte’s 2021 Connectivity and Mobile Trends survey. That figure rises to 60% among smartwatch owners who use them exclusively to track their health.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S6",
+      "title": "Using Apple Watch to measure heart rate, calorimetry, and activity",
+      "url": "https://www.apple.com/health/pdf/Heart_Rate_Calorimetry_Activity_on_Apple_Watch_November_2024.pdf",
+      "publisher": "Apple",
+      "publishedDate": "November 2024",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "The paper reviews the underlying hardware and software technologies of Apple Watch that measure heart rate, estimate calories burned, and serve as the basis for associated heart health and fitness features.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S7",
+      "title": "Galaxy Watch7",
+      "url": "https://www.samsung.com/us/watches/galaxy-watch7/",
+      "publisher": "Samsung",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Using insights collected by your Watch and analyzed on your phone, Wellness Tips with Galaxy AI gives you actionable suggestions tailored to your individual needs, such as feedback on your sleep cycle and activity level.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S8",
+      "title": "How Oura Ring works",
+      "url": "https://ouraring.com/how-it-works",
+      "publisher": "Oura",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Oura Ring captures your body's signals. Oura Membership makes sense of them, turning your health metrics into guidance so you can live better, longer.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S9",
+      "title": "How Does WHOOP Recovery Work?",
+      "url": "https://www.whoop.com/us/en/thelocker/how-does-whoop-recovery-work-101/",
+      "publisher": "WHOOP",
+      "publishedDate": "2022-03-30",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "After you get up each morning WHOOP calculates your recovery as a percentage, and categorizes it as green, yellow, or red.",
+      "excerptKind": "curated"
+    }
+  ]
+}

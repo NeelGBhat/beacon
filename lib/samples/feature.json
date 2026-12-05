@@ -1,0 +1,344 @@
+{
+  "id": "sample-feature",
+  "type": "feature",
+  "title": "Foldable phone displays: Galaxy Z Fold8, Pixel 10 Pro Fold and OnePlus Open",
+  "createdAt": "2026-12-05T12:00:00.000Z",
+  "scope": {
+    "feature": "Foldable phone displays",
+    "products": "Samsung Galaxy Z Fold, Google Pixel Fold, OnePlus Open"
+  },
+  "mode": "sample",
+  "summary": "Book-style foldables from Samsung, Google and OnePlus have converged on inner screens of roughly 7.6 to 8 inches, so the real differences now sit in durability, weight and software. Google's Pixel 10 Pro Fold is the only one of the three rated IP68 for dust, while Samsung's Galaxy Z Fold8 is lighter but rated IP48 and its hinge failed iFixit's dust test. Creases are shallower than on earlier generations but still return with use. OnePlus ended new product rollouts in North America in July 2026, so the 2023 OnePlus Open now serves mainly as a design benchmark.",
+  "keyFindings": [
+    {
+      "text": "Dust protection is the clearest hardware divider: the Pixel 10 Pro Fold is rated IP68, the Galaxy Z Fold8 IP48 and the OnePlus Open only IPX4.",
+      "sourceIds": ["S2", "S6", "S3"],
+      "kind": "fact"
+    },
+    {
+      "text": "Crease reduction is real but incomplete. Samsung's titanium-reinforced Fold8 display looked nearly flat on day one, yet a Tom's Guide reviewer saw the crease become visible within a week.",
+      "sourceIds": ["S6", "S7"],
+      "kind": "fact"
+    },
+    {
+      "text": "Inner screens have converged: 7.6 inches on the Fold8, 8 inches on the Fold8 Ultra and Pixel 10 Pro Fold, and 7.82 inches on the OnePlus Open.",
+      "sourceIds": ["S1", "S2", "S3"],
+      "kind": "fact"
+    },
+    {
+      "text": "OnePlus concluded product rollouts in Europe and North America in July 2026 while keeping support for existing devices.",
+      "sourceIds": ["S8"],
+      "kind": "fact"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Feature overview",
+      "format": "prose",
+      "points": [
+        {
+          "text": "These devices pair a phone-like outer screen with a large inner display that opens like a book. In The Guardian's 2024 comparison, the outer screen's dimensions were where the devices differed most and decided how phone-like each felt when closed.",
+          "sourceIds": ["S4"],
+          "kind": "fact"
+        },
+        {
+          "text": "For product decisions the useful questions are screen size and shape, durability, software support for multiple apps, weight, and the price of carrying more complex hardware.",
+          "sourceIds": [],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "heading": "Relevant products",
+      "format": "list",
+      "points": [
+        {
+          "text": "Samsung Galaxy Z Fold8: a 5.5-inch cover screen and 7.6-inch main screen in a new wider shape, alongside the Fold8 Ultra with a 6.5-inch cover screen and 8-inch main screen.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "Google Pixel 10 Pro Fold: an 8-inch Super Actua Flex inner display and IP68 rating, from $1,799 on the Google Store. Google now also sells the Pixel 11 Pro Fold.",
+          "sourceIds": ["S2", "S9"],
+          "kind": "fact"
+        },
+        {
+          "text": "OnePlus Open: first reviewed by TechRadar in October 2023, with a $1,699 launch price and a 7.82-inch inner display. OnePlus has since ended new product rollouts in North America.",
+          "sourceIds": ["S3", "S8"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "differences",
+      "heading": "Availability and capability differences",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Engadget calls the Pixel 10 Pro Fold's IP68 rating the first on any foldable. Samsung rates the Fold8 IP48, which iFixit notes does not make it dustproof, and fine dust in iFixit's test left the hinge grinding.",
+          "sourceIds": ["S5", "S1", "S6"],
+          "kind": "fact"
+        },
+        {
+          "text": "Software approaches differed sharply in The Guardian's test of the previous generation: Samsung's One UI ran up to eight apps on screen, the original Pixel Fold was limited to two, and OnePlus used a virtual canvas larger than the display so apps kept their full size.",
+          "sourceIds": ["S4"],
+          "kind": "fact"
+        },
+        {
+          "text": "Google has since added adjustable split-screen sizing on the Pixel 10 Pro Fold, though its Geekbench Compute score in Engadget's testing was more than 30% below the Galaxy Z Fold7's.",
+          "sourceIds": ["S5"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "heading": "Customer experience",
+      "format": "list",
+      "points": [
+        {
+          "text": "The outer screen shapes daily use: The Guardian found typing cramped on the long, thin Fold 5 outer screen and the OnePlus Open more phone-like when closed.",
+          "sourceIds": ["S4"],
+          "kind": "fact"
+        },
+        {
+          "text": "The OnePlus Open had the least visible crease in The Guardian's four-phone test, and TechRadar's reviewer had to tilt the phone to show it.",
+          "sourceIds": ["S4", "S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "On the Fold8, a reviewer reported the near-invisible crease settling into a visible rut after a week of use, while iFixit notes long-term crease behavior is still unknown.",
+          "sourceIds": ["S7", "S6"],
+          "kind": "fact"
+        },
+        {
+          "text": "The inner screen pays off when it changes the task: reading, document review, split-screen work and media benefit more than messaging or calls.",
+          "sourceIds": [],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "tradeoffs",
+      "heading": "Limitations and tradeoffs",
+      "format": "list",
+      "points": [
+        {
+          "text": "Durability costs bulk: Engadget measured the Pixel 10 Pro Fold at 10.8mm against 8.9mm for the Galaxy Z Fold7, making it heavier and bulkier.",
+          "sourceIds": ["S5"],
+          "kind": "fact"
+        },
+        {
+          "text": "Thinness costs protection: the Fold8 weighs 201 g and is 4.5 mm thick unfolded, but its IP48 rating leaves the hinge exposed to sand and dust.",
+          "sourceIds": ["S1", "S6"],
+          "kind": "fact"
+        },
+        {
+          "text": "Repair is mixed. iFixit found the Fold8's sealed electronics stayed clean and its batteries use easy-release adhesive, but the hinge remains the weak point.",
+          "sourceIds": ["S6"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "gaps",
+      "heading": "Gaps and opportunities",
+      "format": "prose",
+      "points": [
+        {
+          "text": "No product in this set combines full dust resistance, the slimmest body and a crease that stays invisible over time, so each buyer still trades one against the others.",
+          "sourceIds": ["S2", "S5", "S6", "S7"],
+          "kind": "analysis"
+        },
+        {
+          "text": "Durability claims are hard to compare because manufacturers describe their own tests, such as Google's 10+ years of folding, without a shared standard.",
+          "sourceIds": ["S2"],
+          "kind": "analysis"
+        },
+        {
+          "text": "Frequent travelers may value an IP68 rating more than a thinner body, which would favor Google's approach for that segment.",
+          "sourceIds": ["S2", "S6"],
+          "kind": "hypothesis"
+        }
+      ]
+    }
+  ],
+  "figures": [],
+  "comparison": {
+    "columns": ["Samsung Galaxy Z Fold8", "Google Pixel 10 Pro Fold", "OnePlus Open"],
+    "rows": [
+      {
+        "criterion": "Inner display",
+        "cells": [
+          { "value": "7.6-inch main screen; 8-inch on the Fold8 Ultra", "sourceIds": ["S1"] },
+          { "value": "8-inch Super Actua Flex display", "sourceIds": ["S2"] },
+          { "value": "7.82-inch display, refreshes up to 120Hz", "sourceIds": ["S3"] }
+        ]
+      },
+      {
+        "criterion": "Dust and water rating",
+        "cells": [
+          { "value": "IP48: water resistant, not dustproof", "sourceIds": ["S1", "S6"] },
+          { "value": "IP68, Google's first foldable with dust resistance", "sourceIds": ["S2"] },
+          { "value": "IPX4 splash resistance only", "sourceIds": ["S3", "S4"] }
+        ]
+      },
+      {
+        "criterion": "Hinge durability",
+        "cells": [
+          { "value": "Hinge ground and stopped opening normally in iFixit's dust test", "sourceIds": ["S6"] },
+          { "value": "Gearless hinge Google rates for 10+ years of folding", "sourceIds": ["S2"] },
+          { "value": "Not verified", "sourceIds": [] }
+        ]
+      },
+      {
+        "criterion": "Crease visibility",
+        "cells": [
+          { "value": "Much reduced at launch; more visible after a week in one review", "sourceIds": ["S7", "S6"] },
+          { "value": "Not verified", "sourceIds": [] },
+          { "value": "Least visible crease in The Guardian's 2024 test", "sourceIds": ["S4"] }
+        ]
+      },
+      {
+        "criterion": "Weight and thickness",
+        "cells": [
+          { "value": "201 g; 4.5 mm unfolded", "sourceIds": ["S1"] },
+          { "value": "10.8 mm thick; Engadget lists big and heavy as a con", "sourceIds": ["S5"] },
+          { "value": "239 g (black); 11.7 mm closed", "sourceIds": ["S3"] }
+        ]
+      },
+      {
+        "criterion": "US price and availability",
+        "cells": [
+          { "value": "Listed from $1,899.99 before trade-in", "sourceIds": ["S1"] },
+          { "value": "From $1,799 on the Google Store", "sourceIds": ["S2"] },
+          { "value": "$1,699 at launch; no new OnePlus rollouts in North America since July 2026", "sourceIds": ["S3", "S8"] }
+        ]
+      }
+    ]
+  },
+  "opportunities": [],
+  "takeaways": [
+    {
+      "action": "Prioritize QA of app resizing and split-screen states across both 7.6-inch and 8-inch inner screens before committing to a single tablet layout.",
+      "rationale": "Inner screens now range from 7.6 to 8 inches across these devices, and multitasking behavior has differed sharply between manufacturers.",
+      "sourceIds": ["S1", "S2", "S4", "S5"],
+      "priority": "high"
+    },
+    {
+      "action": "Add hinge, dust and crease categories to support and returns tagging for foldable users.",
+      "rationale": "iFixit's dust test and reviewer reports of crease changes point to failure modes that standard smartphone support categories would not capture.",
+      "sourceIds": ["S6", "S7"],
+      "priority": "medium"
+    },
+    {
+      "action": "Interview frequent travelers about whether dust resistance or a thinner body matters more before choosing which foldable to target first.",
+      "rationale": "The devices split on exactly this tradeoff: IP68 with a thicker body on the Pixel versus IP48 with a 201 g body on the Fold8.",
+      "sourceIds": ["S2", "S5", "S1"],
+      "priority": "medium"
+    },
+    {
+      "action": "Treat the OnePlus Open as a design benchmark for crease and closed-phone ergonomics rather than as a current competitor in North American plans.",
+      "rationale": "It led on crease visibility in The Guardian's test, but OnePlus has ended new product rollouts in North America.",
+      "sourceIds": ["S4", "S8"],
+      "priority": "low"
+    }
+  ],
+  "limitations": [
+    "The products span three generations: the Fold8 (2026), the Pixel 10 Pro Fold (2025, now joined by the Pixel 11 Pro Fold) and the OnePlus Open (2023). The Guardian's software comparison covered the earlier Fold 5 and original Pixel Fold.",
+    "Specifications and durability claims come largely from manufacturer pages and were not independently tested.",
+    "Crease and dust evidence comes from individual reviewers and one teardown, not from large samples.",
+    "OnePlus's US product page now redirects to a support notice, so OnePlus Open specifications rely on a review last updated in April 2024."
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Explore Galaxy Z Fold8",
+      "url": "https://www.samsung.com/us/smartphones/galaxy-z-fold8/",
+      "publisher": "Samsung",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Galaxy Z Fold8 Ultra pairs a 6.5-inch cover screen with an expansive 8-inch main screen for maximum productivity. Galaxy Z Fold8 features a 5.5-inch cover screen and 7.6-inch main screen, with an all-new shape optimized for everything from quick scrolling to immersive content.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S2",
+      "title": "Pixel 10 Pro Fold, our best phone for multitasking & entertainment",
+      "url": "https://store.google.com/us/product/pixel_10_pro_fold?hl=en-US",
+      "publisher": "Google Store",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "The new gearless, high-strength hinge makes it comfortable to hold, and capable of handling 10+ years of folding. It’s our first foldable with IP68 dust and water resistance.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S3",
+      "title": "OnePlus Open review: the only foldable phone that doesn't compromise",
+      "url": "https://www.techradar.com/phones/oneplus-phones/oneplus-open-review",
+      "publisher": "TechRadar",
+      "publishedDate": "2024-04-12",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "The OnePlus Open is only IPX4 rated, which means that dust and lint could be a problem in the future, and the Open can only handle splashes of water; you can’t let it take a real dip in the pool.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S4",
+      "title": "Which is the best folding phone-tablet? Cutting-edge Androids face off",
+      "url": "https://www.theguardian.com/technology/2024/jan/22/which-is-the-best-folding-phone-tablet-cutting-edge-androids-face-off",
+      "publisher": "The Guardian",
+      "publishedDate": "2024-01-22",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "The big differences are in the feel of the screen under your finger and the visibility of the crease where it folds at its centre. The Z Fold 5 has the firmest-feeling screen, but the Open has the least visible crease beating all the others.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S5",
+      "title": "Google Pixel 10 Pro Fold review: The tankiest foldable",
+      "url": "https://www.engadget.com/mobile/smartphones/google-pixel-10-pro-fold-review-the-tankiest-foldable-170051471.html",
+      "publisher": "Engadget",
+      "publishedDate": "2025-10-08",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "The biggest shortcoming of the Pixel 10 Pro Fold may be its thickness, because at 10.8mm compared to just 8.9mm for the Galaxy Z Fold 7, it's significantly heavier and bulkier to carry around.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S6",
+      "title": "Galaxy Z Fold8 Teardown: Samsung’s Best Foldable Still Has a Hinge Problem",
+      "url": "https://www.ifixit.com/News/118647/galaxy-z-fold8-teardown-samsungs-best-foldable-still-has-a-hinge-problem",
+      "publisher": "iFixit",
+      "publishedDate": "2026-08-13",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "That 8 means strong water resistance. The 4 only protects against solid objects 1 millimeter in diameter or larger. In other words, this phone is not dustproof. Samsung itself warns owners to keep dust and sand away from the hinge.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S7",
+      "title": "The tech world hyped up the Galaxy Z Fold 8's 'crease-free' display — here's a reality check after 7 days",
+      "url": "https://www.tomsguide.com/uk/phones/samsung-phones/the-tech-world-hyped-up-the-galaxy-z-fold-8s-crease-free-display-heres-a-reality-check-after-7-days",
+      "publisher": "Tom's Guide",
+      "publishedDate": "2026-07-30",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "That titanium alloy film and back plate may be stronger, but that screen still has to obey the mechanical reality of being folded in half. And the result is that by the end of week one, that invisible crease will settle into a visible rut.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S8",
+      "title": "Notice of Business Adjustment",
+      "url": "https://service.oneplus.com/us/announcement-july2026",
+      "publisher": "OnePlus",
+      "publishedDate": "2026-07-16",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "After thorough evaluation, OnePlus has decided to conclude product rollouts in Europe and North America. Existing OnePlus devices will keep getting the software updates, security patches, and after-sales support.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S9",
+      "title": "Google Pixel 11 Pro Fold: thinner, lighter, 3x stronger",
+      "url": "https://store.google.com/us/product/pixel_11_pro_fold?hl=en-US",
+      "publisher": "Google Store",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Crafted to be sleek and light, without compromising the durability that makes a foldable last.",
+      "excerptKind": "curated"
+    }
+  ]
+}

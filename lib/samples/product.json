@@ -1,0 +1,337 @@
+{
+  "id": "sample-product",
+  "type": "product",
+  "title": "Oura Ring: product brief",
+  "createdAt": "2026-12-05T12:00:00.000Z",
+  "scope": { "company": "Oura", "product": "Oura Ring" },
+  "mode": "sample",
+  "summary": "Oura Ring is a screenless smart ring that turns overnight and daytime body signals into Readiness, Sleep and Activity guidance, with most insights behind a $5.99 monthly membership. Independent reviewers rate the insights among the best in wearables but treat the membership, battery claims and workout tracking as weak points. The 2026 Ring 5 closed much of the size gap with cheaper, subscription-free rivals, so Oura's advantage now rests mainly on software and interpretation. IDC credits Oura with two thirds of smart ring shipments.",
+  "keyFindings": [
+    {
+      "text": "Reviewers consistently praise Oura's sleep and readiness insights but count the membership as part of the real price: BGR describes the $399 Ring 5 as a $470 commitment in the first year.",
+      "sourceIds": ["S5", "S6", "S8"],
+      "kind": "fact"
+    },
+    {
+      "text": "Ring 5 is 40% smaller than Ring 4 according to TechCrunch, but BGR reports its core algorithms are unchanged, so new hardware alone does not add insight.",
+      "sourceIds": ["S7", "S8"],
+      "kind": "fact"
+    },
+    {
+      "text": "Oura held 67.0% of global smart ring shipments in Q2 2026, despite subscription-free competition.",
+      "sourceIds": ["S9"],
+      "kind": "fact"
+    },
+    {
+      "text": "Insights depend on personal baselines that take up to two weeks to form, and Oura reports 79% agreement with lab sleep studies for sleep staging, which supports wellness guidance rather than clinical use.",
+      "sourceIds": ["S3", "S4"],
+      "kind": "fact"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Product overview",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Oura pairs a ring with a paid membership: in Oura's words, the ring captures the body's signals and the membership turns them into guidance. Membership costs $5.99 a month or $69.99 a year for US members, with the first month free.",
+          "sourceIds": ["S1", "S2"],
+          "kind": "fact"
+        },
+        {
+          "text": "The current model is Oura Ring 5, reviewed in mid-2026, which starts at $399 and is 40% smaller than Ring 4. Much of the independent review evidence below covers Ring 4, launched in 2024.",
+          "sourceIds": ["S7", "S8", "S6"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "capabilities",
+      "heading": "Core capabilities",
+      "format": "list",
+      "points": [
+        {
+          "text": "Daily Readiness and Sleep Scores, automatic tracking of more than 40 live activities, and tags or meal logs that show how the body responds to habits.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "Sleep staging estimated from movement, skin temperature, resting heart rate, HRV and respiratory rate, with 79% agreement with polysomnography reported by Oura.",
+          "sourceIds": ["S4"],
+          "kind": "fact"
+        },
+        {
+          "text": "A Readiness Score built from ten contributors compared with personal averages; Oura says learning those averages can take up to two weeks.",
+          "sourceIds": ["S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "Health Radar watches for patterns such as early signs of respiratory illness, which Oura labels as general wellness and not for diagnosis.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "customers",
+      "heading": "Target customers",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Oura reports more than 5 million members. Wareable notes that Oura itself presents the ring as an overview of all movement and not as a tool for analyzing workout performance like an Apple Watch or Garmin.",
+          "sourceIds": ["S2", "S5"],
+          "kind": "fact"
+        },
+        {
+          "text": "The best-fit customer is someone willing to wear a device overnight who cares about sleep, recovery and long-term patterns more than live workout data or notifications.",
+          "sourceIds": [],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "heading": "Key use cases",
+      "format": "list",
+      "points": [
+        {
+          "text": "Checking Readiness and Sleep Scores each morning to decide between a hard day and rest.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "Seeing how late meals, caffeine, alcohol, travel or shift work affect recovery contributors such as resting heart rate and total sleep.",
+          "sourceIds": ["S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "Learning a personal chronotype and moving toward a sleep schedule that fits it.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "Comparing recovery trends with training load for recreational athletes who do not want a watch on overnight.",
+          "sourceIds": [],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "heading": "Pricing and business model",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Without a membership the ring and app still work, but Oura says insights, personal health data and benefits are much more limited. Data can still be exported as CSV.",
+          "sourceIds": ["S2"],
+          "kind": "fact"
+        },
+        {
+          "text": "Ring 5 starts at $399, with premium finishes at $499. BGR adds about $70 a year of membership and calls the subscription optional in theory but necessary in practice.",
+          "sourceIds": ["S8"],
+          "kind": "fact"
+        },
+        {
+          "text": "The model ties revenue to continued engagement rather than one-off hardware sales. Oura's ring share suggests the subscription has not yet blocked category leadership.",
+          "sourceIds": ["S9"],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "heading": "Customer feedback and pain points",
+      "format": "list",
+      "points": [
+        {
+          "text": "Insight quality is the main strength. Wareable calls Ring 4 the best smart ring available, and TechRadar describes it as nearly the perfect fitness tracker.",
+          "sourceIds": ["S5", "S6"],
+          "kind": "fact"
+        },
+        {
+          "text": "Cost is the main complaint. TechRadar says the ongoing subscription weakens its value, and Wareable calls adding over $70 a year to an expensive ring a big ask.",
+          "sourceIds": ["S6", "S5"],
+          "kind": "fact"
+        },
+        {
+          "text": "Battery results vary. Wareable never got Ring 4 past five days with all tracking on, against Oura's up to 8 days claim, while TechRadar saw around six days with multiple workouts.",
+          "sourceIds": ["S5", "S6"],
+          "kind": "fact"
+        },
+        {
+          "text": "Automatic workout detection was unreliable in Wareable's testing, missing strength sessions and mislabelling everyday activity.",
+          "sourceIds": ["S5"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "positioning",
+      "heading": "Positioning and alternatives",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Wareable names the Samsung Galaxy Ring, which has no subscription but weaker insights, RingConn 2 and Ultrahuman, which offers circadian insights without a subscription, as the main ring alternatives.",
+          "sourceIds": ["S5"],
+          "kind": "fact"
+        },
+        {
+          "text": "TechCrunch reports that Oura shrank Ring 5 partly in response to subscription-free rivals RingConn and Ultrahuman, whose rings were lighter than Ring 4.",
+          "sourceIds": ["S7"],
+          "kind": "fact"
+        },
+        {
+          "text": "Oura trades breadth for depth: it gives up screens, notifications and live training data in exchange for discreet wear and long-term recovery context, at a higher ongoing cost than its ring rivals.",
+          "sourceIds": ["S5"],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "opportunities-risks",
+      "heading": "Opportunities and risks",
+      "format": "list",
+      "points": [
+        {
+          "text": "With Ring 5 the size gap has narrowed while the algorithms stayed the same, so differentiation now depends on software and membership value.",
+          "sourceIds": ["S7", "S8"],
+          "kind": "analysis"
+        },
+        {
+          "text": "Better upgrade terms for long-standing members could reduce churn at hardware refresh. Wareable notes a three-year member gets only 10% off a new ring.",
+          "sourceIds": ["S5"],
+          "kind": "hypothesis"
+        },
+        {
+          "text": "Health-adjacent features such as Health Radar create value but also risk users reading wellness signals as medical advice, which Oura's own disclaimer warns against.",
+          "sourceIds": ["S1"],
+          "kind": "analysis"
+        }
+      ]
+    }
+  ],
+  "figures": [],
+  "comparison": { "columns": [], "rows": [] },
+  "opportunities": [],
+  "takeaways": [
+    {
+      "action": "Measure how many new ring owners keep the membership after the free first month, segmented by ring generation and acquisition channel.",
+      "rationale": "Oura's insights largely sit behind the membership and reviewers treat it as part of the price, so conversion after the trial is the clearest test of perceived value.",
+      "sourceIds": ["S2", "S8"],
+      "priority": "high"
+    },
+    {
+      "action": "Compare day-14 retention for users who see provisional insights during the baseline period with users who wait for full personal baselines.",
+      "rationale": "Readiness contributors can take up to two weeks to calibrate, which overlaps with the first-month trial when buyers decide whether to pay.",
+      "sourceIds": ["S3", "S2"],
+      "priority": "medium"
+    },
+    {
+      "action": "Track battery-life complaints against the advertised range for each ring size before changing battery messaging.",
+      "rationale": "Reviewers reported between about five and six days on Ring 4 against an up to 8 days claim, and Ring 5 is rated at six to nine days.",
+      "sourceIds": ["S5", "S6", "S7"],
+      "priority": "medium"
+    },
+    {
+      "action": "If building a competing tracker, test a subscription-free tier against a bundled membership with price-sensitive buyers.",
+      "rationale": "Subscription-free rivals influenced Oura's Ring 5 design and are the main alternatives reviewers recommend to budget buyers. This has not been tested with customers here.",
+      "sourceIds": ["S5", "S7"],
+      "priority": "low"
+    }
+  ],
+  "limitations": [
+    "Independent evidence comes from a few professional reviews, mostly of Ring 4; Ring 5 is covered by two reviews.",
+    "Feature, accuracy and member-count statements come from Oura's own pages and were not independently verified.",
+    "Prices are US list prices seen on 5 December 2026 and exclude temporary promotions.",
+    "No app store or large-sample customer review analysis was performed."
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "How Oura Ring works",
+      "url": "https://ouraring.com/how-it-works",
+      "publisher": "Oura",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Oura Ring captures your body's signals. Oura Membership makes sense of them, turning your health metrics into guidance so you can live better, longer.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S2",
+      "title": "Oura Membership",
+      "url": "https://ouraring.com/membership",
+      "publisher": "Oura",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "If you choose not to begin or continue your Oura Membership, your Oura Ring and Oura App will still function, but the insights, personal health data, and benefits you receive will be much more limited.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S3",
+      "title": "Readiness Contributors",
+      "url": "https://support.ouraring.com/hc/en-us/articles/360057791533-Readiness-Contributors",
+      "publisher": "Oura Member Care",
+      "publishedDate": "2026-12-02",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Readiness contributors are based on your personal averages. It can take up to two weeks for the Oura App to learn your average values for each contributor. Once average ranges are established, your daily readings are evaluated against them.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S4",
+      "title": "Sleep Stages",
+      "url": "https://support.ouraring.com/hc/en-us/articles/11752397946003-Sleep-Stages",
+      "publisher": "Oura Member Care",
+      "publishedDate": "2026-07-07",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Oura's sleep staging algorithm achieved 79% agreement with polysomnography (PSG) sleep lab tests",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S5",
+      "title": "Oura Ring 4 review",
+      "url": "https://www.wareable.com/fitness-trackers/oura-ring-gen-4-review",
+      "publisher": "Wareable",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "I am disappointed that the Oura Ring 4 couldn’t reduce in size, or produce meaningfully better battery life – and coupled with its high price tag – it opens the door for Samsung for the more casual user, and RingConn 2 for data geeks.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S6",
+      "title": "Oura Ring 4 review: a future-proof smart ring with a subscription attached",
+      "url": "https://www.techradar.com/health-fitness/oura-ring-4-review",
+      "publisher": "TechRadar",
+      "publishedDate": "2024-10-17",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Gorgeously designed, easy to wear, long-lasting and full of granular health information, the Oura Ring 4 is nearly the perfect fitness tracker. I loved using it, and will continue to do so: however, the ongoing subscription brings down its prospect as a good-value package.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S7",
+      "title": "Oura Ring 5 review: Thinner, lighter, better",
+      "url": "https://techcrunch.com/2026/06/04/oura-ring-5-review-thinner-lighter-better/",
+      "publisher": "TechCrunch",
+      "publishedDate": "2026-06-04",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "The Ring 5, which Oura describes as the world’s smallest smart ring, is 40% smaller than its predecessor, measuring 6.09 mm wide compared to the Ring 4’s 7.90 mm, and 2.28 mm thick compared to the Ring 4’s 2.88 mm.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S8",
+      "title": "Oura Ring 5 Review: The Best Smart Ring Is Still Too Expensive",
+      "url": "https://www.bgr.com/2253429/oura-ring-5-smart-ring-review/",
+      "publisher": "BGR",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Technically, the subscription is optional, but in practice, there's not much point in buying the Oura Ring 5 if you don't plan on subscribing. Budget for it as part of the price, because the $399 ring is really a $470 commitment for the first year alone.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S9",
+      "title": "Wearable Devices Market Insights: Worldwide Wearable Device Market, Q2 2026",
+      "url": "https://www.idc.com/promo/wearablevendor/vendor",
+      "publisher": "IDC",
+      "publishedDate": "2026-10-29",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Category leadership varied widely. Apple led earwear with 17.2% share. Huawei topped smartwatches with 18.8%, ahead of Apple at 17.2%. Xiaomi dominated wrist bands with 45.9%. Meta controlled 78.4% of glasses, and Oura held 67.0% of rings.",
+      "excerptKind": "curated"
+    }
+  ]
+}
