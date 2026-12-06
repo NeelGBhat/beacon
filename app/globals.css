@@ -121,6 +121,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   padding: 10px 14px; border-radius: var(--r-sm); text-decoration: none; font-size: 14px; font-weight: 600;
   transition: top 160ms var(--ease-out);
 }
+.skip-link:not(:focus) { clip-path: inset(50%); opacity: 0; }
 .skip-link:focus { top: 12px; }
 
 /* ------------------------------------------------------------------ */
@@ -408,6 +409,7 @@ select option { background: var(--stage-1); color: var(--light); }
   border: 1px solid var(--hair);
   border-radius: var(--r-lg);
   overflow: hidden;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 30px 60px -44px rgb(0 0 0 / 0.9);
 }
 .group > li,
 .group > .field,
@@ -478,8 +480,6 @@ select option { background: var(--stage-1); color: var(--light); }
   background: #ffd9cc;
   box-shadow: 0 0 0 3px rgb(229 72 77 / 0.18), 0 0 18px 4px rgb(255 120 90 / 0.4);
 }
-.horizon-line.is-resting > span { animation: horizon-rise 1600ms 120ms var(--ease-out) both; }
-@keyframes horizon-rise { from { width: 0; } }
 .horizon-line.is-working > span::before {
   content: "";
   position: absolute;
@@ -503,47 +503,7 @@ select option { background: var(--stage-1); color: var(--light); }
   column-gap: clamp(40px, 6vw, 96px);
   align-items: start;
 }
-.home-hero { display: grid; gap: 22px; position: sticky; top: calc(var(--header-h) + 48px); }
-.home-hero .horizon-line { margin-top: 18px; max-width: 420px; }
-.paper-fragment {
-  margin: 26px 0 0;
-  max-width: 440px;
-  padding: 20px 22px 16px;
-  border-radius: var(--r-lg);
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8);
-  transform: rotate(-0.6deg);
-  transform-origin: 0 100%;
-  animation: fragment-rise 900ms 380ms var(--ease-drawer) both;
-}
-@keyframes fragment-rise { from { opacity: 0; transform: translateY(24px) rotate(0deg); } }
-.paper-fragment blockquote { margin: 0; font-size: 15.5px; line-height: 1.55; letter-spacing: -0.012em; }
-.paper-fragment .cite { display: inline-block; cursor: default; }
-.paper-fragment figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--paper-line);
-  color: var(--ink-3);
-  font-size: 12.5px;
-}
-.paper-fragment a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: none;
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .paper-fragment a:hover svg { transform: translateX(2px); }
-}
-.paper-fragment a svg { transition: transform 200ms var(--ease-out); }
+.home-hero { display: grid; gap: 22px; align-content: start; }
 .home .banner,
 .home .type-list { grid-column: 2; }
 .home .banner { grid-row: 1; align-self: start; }
@@ -598,47 +558,154 @@ select option { background: var(--stage-1); color: var(--light); }
 .type-row:first-child .type-link:focus-visible,
 .type-link:focus-visible { outline-offset: -3px; border-radius: inherit; }
 
-.method { grid-column: 1 / -1; margin-top: clamp(72px, 9vw, 128px); display: grid; gap: 28px; }
-.method-steps {
+/* How a brief is made: the path the evidence takes, drawn as one rail through five stages. */
+.method { grid-column: 1 / -1; margin-top: clamp(80px, 10vw, 140px); display: grid; gap: clamp(28px, 3vw, 40px); }
+.method-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 48px; align-items: end; }
+.method-head p { color: var(--dim); font-size: 16px; line-height: 1.55; max-width: 52ch; }
+
+.diagram {
+  --gap: clamp(18px, 2.2vw, 30px);
+  position: relative;
+  padding: clamp(28px, 3.4vw, 44px);
+  border: 1px solid var(--hair);
+  border-radius: var(--r-xl);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0) 55%),
+    var(--stage-1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 40px 80px -48px rgb(0 0 0 / 0.9);
+}
+.diagram-stages {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--hair-strong);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
 }
-.method-steps li { position: relative; padding: 26px 28px 0 0; display: grid; gap: 8px; align-content: start; }
-.method-steps li::before {
+.stage { position: relative; padding-top: 34px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.stage h3 { font-family: var(--font-display); font-size: 21px; font-weight: 400; letter-spacing: -0.008em; color: var(--light); }
+.stage > p { color: var(--dim); font-size: 14px; line-height: 1.5; max-width: 30ch; }
+
+/* Nodes sit on the rail; the rail between two nodes is a track plus a lit segment. */
+.stage-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--stage-1);
+  box-shadow: inset 0 0 0 1.5px var(--light);
+  transition: box-shadow 400ms ease, background-color 400ms ease;
+}
+.stage-final .stage-node { background: var(--red); box-shadow: 0 0 0 4px rgb(229 72 77 / 0.18), 0 0 18px 2px rgb(255 120 90 / 0.35); }
+.stage:not(:last-child)::before,
+.stage:not(:last-child)::after {
   content: "";
   position: absolute;
-  top: -4px;
-  left: 0;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--stage);
-  box-shadow: inset 0 0 0 1.5px var(--light);
+  top: 5px;
+  left: 11px;
+  width: calc(100% + var(--gap) - 11px);
+  height: 1px;
+  background: var(--hair-strong);
 }
-.method-steps li:last-child::before { background: var(--red); box-shadow: 0 0 0 3px rgb(229 72 77 / 0.2); }
-.method-steps h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; }
-.method-steps p { color: var(--dim); font-size: 14.5px; line-height: 1.5; max-width: 34ch; }
+.stage:not(:last-child)::after {
+  background: linear-gradient(90deg, rgb(229 72 77 / 0.3), rgb(229 72 77 / 0.85));
+  transform-origin: 0 50%;
+}
+
+/* Artifacts: small excerpts of the real interface at each stage. */
+.artifact { margin-top: 12px; display: grid; gap: 6px; list-style: none; font-size: 13px; line-height: 1.35; }
+.mini-field {
+  display: grid;
+  gap: 1px;
+  padding: 8px 11px;
+  border-radius: var(--r-sm);
+  background: var(--stage);
+  box-shadow: inset 0 0 0 1px var(--hair);
+  color: var(--light);
+}
+.mini-field > span { color: var(--faint); font-size: 11.5px; }
+.artifact-sources li { display: flex; align-items: center; gap: 9px; color: var(--light); min-width: 0; }
+.artifact-sources .cite {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: rgb(229 72 77 / 0.16);
+  color: #ff9592;
+}
+.artifact-sources .more { color: var(--faint); padding-left: 29px; }
+.artifact-sections li { position: relative; padding-left: 16px; color: var(--dim); }
+.artifact-sections li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 7px;
+  height: 1px;
+  background: var(--hair-strong);
+}
+.artifact-checks li { display: flex; align-items: center; gap: 8px; color: var(--light); }
+.artifact-checks svg { flex: none; color: var(--light); }
+.not-verified {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  box-shadow: inset 0 0 0 1px var(--hair-strong);
+  color: var(--dim);
+  font-size: 11.5px;
+}
+.artifact-checks li:last-child { color: var(--faint); }
+.artifact-lens {
+  gap: 4px;
+  padding: 12px 13px 13px;
+  border-radius: var(--r-md);
+  background: var(--stage-2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 18px 36px -20px rgb(0 0 0 / 0.9);
+}
+.lens-mini-top { color: var(--faint); font-size: 11.5px; }
+.lens-mini-title { font-family: var(--font-display); font-size: 17px; color: var(--light); }
+.lens-mini-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--light); }
+
+/* First view: the rail lights stage by stage and each excerpt settles in behind it. */
+.diagram[data-armed]:not([data-in]) .stage:not(:last-child)::after { transform: scaleX(0); }
+.diagram[data-armed]:not([data-in]) .stage-node { box-shadow: inset 0 0 0 1.5px var(--hair-strong); }
+.diagram[data-armed]:not([data-in]) .stage-final .stage-node { background: var(--stage-3); box-shadow: none; }
+.diagram[data-armed]:not([data-in]) .artifact { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+.diagram[data-in] .stage:not(:last-child)::after {
+  transition: transform 640ms var(--ease-in-out) calc(var(--i) * 300ms + 220ms);
+}
+.diagram[data-in] .stage-node { transition-delay: calc(var(--i) * 300ms); }
+.diagram[data-in] .artifact {
+  transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out), filter 560ms var(--ease-out);
+  transition-delay: calc(var(--i) * 300ms + 80ms);
+}
+
+@media (max-width: 959px) {
+  .method-head { grid-template-columns: minmax(0, 1fr); }
+  .diagram { --gap: 34px; }
+  .diagram-stages { grid-template-columns: minmax(0, 1fr); }
+  .stage { padding: 0 0 0 34px; }
+  .stage-node { top: 6px; }
+  .stage:not(:last-child)::before,
+  .stage:not(:last-child)::after { top: 17px; left: 5px; width: 1px; height: calc(100% + var(--gap) - 11px); }
+  .stage:not(:last-child)::after { background: linear-gradient(180deg, rgb(229 72 77 / 0.3), rgb(229 72 77 / 0.85)); transform-origin: 50% 0; }
+  .diagram[data-armed]:not([data-in]) .stage:not(:last-child)::after { transform: scaleY(0); }
+  .stage > p { max-width: 46ch; }
+  .artifact { max-width: 340px; }
+}
 
 @media (max-width: 959px) {
   .home { grid-template-columns: minmax(0, 1fr); }
   /* The hero dissolves into the page grid so choosing a type comes before the sample fragment. */
   .home-hero { display: contents; }
   .home-hero > h1 { order: 0; }
-  .home-hero > .lede { order: 1; margin-top: 18px; }
-  .home-hero > .horizon-line { order: 2; margin: 30px 0 32px; }
+  .home-hero > .lede { order: 1; margin: 18px 0 36px; }
   .home .banner { order: 3; grid-row: auto; }
   .home .type-list { order: 4; }
-  .home-hero > .paper-fragment { order: 5; margin-top: 40px; justify-self: start; }
   .home .method { order: 6; }
   .home .banner, .home .type-list { grid-column: 1; }
 }
 @media (max-width: 719px) {
-  .method-steps { grid-template-columns: minmax(0, 1fr); border-top: 0; padding-left: 4px; }
-  .method-steps li { padding: 0 0 24px 26px; border-left: 1px solid var(--hair-strong); }
-  .method-steps li:last-child { padding-bottom: 0; border-left-color: transparent; }
-  .method-steps li::before { top: 4px; left: -4px; }
   .type-link { padding: 16px 16px 16px 18px; }
   .type-text { padding-right: 0; padding-bottom: 30px; }
   .type-sample {
@@ -1144,7 +1211,19 @@ select option { background: var(--stage-1); color: var(--light); }
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.figure-value span { font-family: var(--font-text-stack); font-size: 13px; color: var(--ink-3); letter-spacing: -0.003em; }
+.figure-value > span:not(.figure-bar) { font-family: var(--font-text-stack); font-size: 13px; color: var(--ink-3); letter-spacing: -0.003em; }
+/* Magnitude, drawn only where the comparison is honest (see lib/briefs/figureScale.ts). */
+.figure-bar { display: block; width: min(180px, 100%); height: 4px; margin-top: 8px; border-radius: 2px; background: var(--paper-2); overflow: hidden; }
+.figure-bar > span {
+  display: block;
+  height: 100%;
+  width: calc(var(--w) * 100%);
+  border-radius: inherit;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  animation: bar-grow 900ms var(--ease-out) 500ms both;
+}
+@keyframes bar-grow { from { transform: scaleX(0); } }
 .matrix td.unverified { color: var(--ink-3); }
 .matrix tbody th { min-width: 140px; }
 .scroll-hint { display: none; }
@@ -1526,9 +1605,9 @@ dialog.lens:not([open])::backdrop { opacity: 0; }
 /* Motion and material preferences                                      */
 /* ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  .route, .sheet, .lens-content, .generation-now, .feedback-saved, .paper-fragment, .brief-toc { animation: fade-in 200ms ease both; }
-  .paper-fragment { transform: none; }
-  .horizon-line.is-resting > span { animation: none; }
+  .diagram .artifact, .diagram .stage::after { transition: none !important; }
+  .figure-bar > span { animation: none; }
+  .route, .sheet, .lens-content, .generation-now, .feedback-saved, .brief-toc { animation: fade-in 200ms ease both; }
   .horizon-line.is-working > span::before, .step.active .step-marker::after { animation: none; }
   .horizon-line > span { transition: none; }
   dialog.lens, dialog.lens:not([open]) { transform: none; transition: opacity 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete; }

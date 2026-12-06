@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { EvidenceLens } from "./EvidenceLens";
 import { BriefFeedback, SectionFeedback } from "./Feedback";
 import { Icon } from "@/components/shared/Icon";
+import { figureScale } from "@/lib/briefs/figureScale";
 import { briefToText, citationIndex, formatDate } from "@/lib/briefs/text";
 import type { Brief, Point } from "@/lib/research/schemas";
 import { RESEARCH_CONFIG } from "@/lib/research/types";
@@ -56,6 +57,7 @@ function PointText({ point }: { point: Point }) {
 
 export function BriefView({ brief }: { brief: Brief }) {
   const config = RESEARCH_CONFIG[brief.type];
+  const figureBars = useMemo(() => figureScale(brief.figures), [brief.figures]);
   const [lensId, setLensId] = useState<string | null>(null);
   const [copied, setCopied] = useState("");
   const [active, setActive] = useState("summary");
@@ -200,14 +202,21 @@ export function BriefView({ brief }: { brief: Brief }) {
                       {brief.figures.map((figure, index) => (
                         <tr key={index}>
                           <th scope="row">{figure.label}</th>
-                          <td className="figure-value">{figure.value} <span>{figure.unit}</span></td>
+                          <td className="figure-value">
+                            {figure.value} <span>{figure.unit}</span>
+                            {figureBars[index] !== null ? (
+                              <span className="figure-bar" aria-hidden="true">
+                                <span style={{ "--w": figureBars[index] } as React.CSSProperties} />
+                              </span>
+                            ) : null}
+                          </td>
                           <td>{figure.scope}<Cites ids={figure.sourceIds} /></td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-                <p className="fine-print">Figures are reported as each source states them. Estimates from different firms use different definitions and are not directly comparable.</p>
+                <p className="fine-print">Figures are reported as each source states them. Estimates from different firms use different definitions and are not directly comparable, so bars only compare a source with itself, and shares are drawn against 100%.</p>
               </section>
             ) : null}
 

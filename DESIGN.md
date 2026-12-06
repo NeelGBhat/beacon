@@ -220,7 +220,7 @@ Density is Apple Settings density: 20 px row insets, 42 px controls, generous pa
 A graphite-and-paper palette with one evidence red; every color is either a stage tone, a paper tone, or a mark.
 
 ### Primary
-- **Evidence Red** (red): the light on the horizon line, the active research step marker, the final step dot in the method strip. On the stage only.
+- **Evidence Red** (red): the light on the horizon line, the active research step marker, the evidence rail and final node in the "How a brief is made" diagram. On the stage only.
 - **Citation Ink Red** (red-ink) over **Citation Wash** (red-wash): the citation chips on paper, the "Live research" mode dot, and the hover color of a source title. The paper's version of the same mark.
 
 ### Secondary
@@ -269,7 +269,7 @@ A graphite-and-paper palette with one evidence red; every color is either a stag
 
 Pages sit in a 1200 px container with a fluid gutter (clamp 18 px to 56 px). Working pages narrow further: the research workspace to 760 px, list pages to 880 px, the not-found and narrow pages to 720 px. Page padding is clamp 36 px to 88 px on top and clamp 64 px to 120 px below.
 
-The home is a two-column grid (5fr / 6fr) with a sticky hero on the left and the grouped list of research types on the right. Below 960 px the hero dissolves into the grid so the type list comes before the paper fragment. The brief is a 210 px sticky table of contents beside the sheet; the TOC disappears below 1100 px. Below 720 px the brief sheet nearly fills the screen (8 px inset), the nav becomes a fixed four-column tab bar (58 px plus safe area), and the Evidence Lens becomes a bottom sheet.
+The home is a two-column grid (5fr / 6fr) with the hero on the left and the grouped list of research types on the right, followed by the full-width "How a brief is made" diagram. Below 960 px the hero dissolves into the grid so the type list follows the lede directly, and the diagram turns vertical. The brief is a 210 px sticky table of contents beside the sheet; the TOC disappears below 1100 px. Below 720 px the brief sheet nearly fills the screen (8 px inset), the nav becomes a fixed four-column tab bar (58 px plus safe area), and the Evidence Lens becomes a bottom sheet.
 
 Rhythm: stacks of 4, 8, 14 and 20 px inside components; 36 px between a page header and its content; 48 to 72 px between brief sections; row insets of 20 px with hairline separators that start at the inset, not the edge. Touch targets on phones are at least 44 px.
 
@@ -281,7 +281,7 @@ Depth on the stage is tonal: graphite steps and hairlines, no shadows. Shadows a
 
 ### Shadow Vocabulary
 - **Paper on stage** (`box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.7), 0 1px 0 rgb(255 255 255 / 0.06)`): the brief sheet.
-- **Paper fragment** (`box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8)`): the sample quotation card on home.
+- **Diagram panel** (`box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 40px 80px -48px rgb(0 0 0 / 0.9)`): the "How a brief is made" panel on home. Grouped lists carry the same top highlight at lower strength.
 - **Lens over paper** (`box-shadow: -40px 0 100px -20px rgb(0 0 0 / 0.6)`; phone `0 -30px 80px -20px rgb(0 0 0 / 0.6)`): the Evidence Lens.
 - **Toast** (`box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.6)`): transient confirmations.
 - **Selected segment** (`box-shadow: 0 1px 2px rgb(0 0 0 / 0.45), inset 0 0.5px 0 rgb(255 255 255 / 0.1)`): the raised thumb of the segmented control.
@@ -332,7 +332,7 @@ Emphasis choice in the scope form. Graphite track (11 px radius, 3 px padding), 
 The evidence mark on paper: a 19 px rounded rectangle (6 px radius) of red-wash with red-ink tabular numerals, inverting to a solid red-ink chip with white text on hover. Clicking opens the Evidence Lens at that source.
 
 ### The Horizon Line (signature)
-A single 1 px strong hairline. Its lit portion is a gradient from transparent to evidence red to a warm #ff8f73, ending in a small sun (9 px, #ffd9cc with a red halo). At rest on home it rises to 36% once; during research its width tracks progress (1100 ms out-expo) and a white scan travels along it. Under reduced motion it holds still at its value.
+A single 1 px strong hairline. Its lit portion is a gradient from transparent to evidence red to a warm #ff8f73, ending in a small sun (9 px, #ffd9cc with a red halo). It appears only while research runs: its width tracks progress (1100 ms out-expo) and a white scan travels along it. Under reduced motion it holds still at its value.
 
 ### Paper Sheet
 The brief: paper fill, ink text, 28 px radius (22 px on phones), the paper-on-stage shadow, rising 48 px on the drawer curve in 680 ms while the stage dims. Sections are divided by paper rules; the takeaways are set apart by a 2 px ink rule, not a box. In print the sheet becomes plain white paper and everything else disappears.
@@ -344,7 +344,7 @@ A dark translucent sheet (rgb 18 20 21 at 90%, 30 px blur with 150% saturation) 
 
 ### Do:
 - **Do** keep the stage tonal: separate surfaces with stage-1 to stage-3 and 8% or 15% white hairlines, not shadows.
-- **Do** put every brief, and only briefs and their fragments, on paper with ink text.
+- **Do** put every brief, and only briefs, on paper with ink text.
 - **Do** reserve red for citations and the research light; use error salmon with an icon for errors on the stage.
 - **Do** use inset grouped lists (18 px radius, 20 px row inset, inset hairline separators) for any list of choices or records.
 - **Do** set display type in Cal Sans at weight 400 and labels in sentence-case Inter 13 px weight 500.
@@ -360,3 +360,7 @@ A dark translucent sheet (rgb 18 20 21 at 90%, 30 px blur with 150% saturation) 
 - **Don't** put stage graphite controls on the paper sheet, or paper tones on the stage.
 - **Don't** add shadows to flat stage components such as lists, buttons, inputs or banners.
 - **Don't** use em dashes in interface copy.
+
+## Diagram: How a brief is made
+
+The home page explains the pipeline as one drawn path: five stages (Scope, Search, Write, Check, Brief) on an evidence rail. Each stage carries a small excerpt of the real interface built from the industry sample (its scope fields, its first four publishers with citation marks, the brief sections, the checks, an Evidence Lens header). The first time it scrolls into view the rail lights stage by stage (640 ms in-out per segment, 300 ms stagger) while each excerpt rises and unblurs. Without JavaScript, already on screen, or under reduced motion, it renders complete and still. Below 960 px the rail runs vertically.
