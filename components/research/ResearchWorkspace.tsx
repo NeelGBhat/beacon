@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GenerationStatus, type StageState } from "./GenerationStatus";
 import { ScopeForm } from "./ScopeForm";
+import { Icon } from "@/components/shared/Icon";
 import {
   FREQUENCY_LABELS,
   getPreferences,
@@ -169,14 +170,11 @@ export function ResearchWorkspace({ type }: { type: ResearchType }) {
   const running = phase.kind === "running";
 
   return (
-    <div className="page workspace">
-      <Link className="back-link" href="/">← All research types</Link>
+    <div className={running ? "page workspace is-running" : "page workspace"}>
+      <Link className="back-link" href="/"><Icon name="chevronLeft" size={16} />All research types</Link>
       <header className="workspace-header">
-        <p className="eyebrow">
-          <span aria-hidden="true">{config.number} / </span>Define your scope
-        </p>
-        <h1>{config.label}</h1>
-        <p className="workspace-intro">{config.formIntro}</p>
+        <h1 className="title-1">{config.label}</h1>
+        <p className="lede">{config.formIntro}</p>
         {notice ? <p className="notice" role="status">{notice}</p> : null}
       </header>
 
@@ -186,6 +184,8 @@ export function ResearchWorkspace({ type }: { type: ResearchType }) {
         <>
           {phase.kind === "error" ? (
             <div className="error-panel" role="alert">
+              <Icon name="alert" size={22} className="error-icon" />
+              <div className="error-body">
               <p className="error-title">The brief could not be completed.</p>
               <p>{phase.error.message}</p>
               {phase.error.code === "access_code" ? (
@@ -207,6 +207,7 @@ export function ResearchWorkspace({ type }: { type: ResearchType }) {
                   <button className="button primary" type="button" onClick={() => void run(values)}>Try again</button>
                 ) : null}
                 <Link className="button" href={`/sample/${type}`}>Read the sample brief</Link>
+              </div>
               </div>
             </div>
           ) : null}

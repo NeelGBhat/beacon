@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { EvidenceLens } from "./EvidenceLens";
 import { BriefFeedback, SectionFeedback } from "./Feedback";
+import { Icon } from "@/components/shared/Icon";
 import { briefToText, citationIndex, formatDate } from "@/lib/briefs/text";
 import type { Brief, Point } from "@/lib/research/schemas";
 import { RESEARCH_CONFIG } from "@/lib/research/types";
@@ -29,9 +30,18 @@ export function Cites({ ids }: { ids: string[] }) {
   );
 }
 
+/** "google/gemini-3.5-flash" reads as "Gemini 3.5 Flash". */
+function modelName(slug: string) {
+  const name = slug.split("/").pop() ?? slug;
+  return name
+    .split("-")
+    .map((part) => (/^[a-z]/.test(part) ? part.charAt(0).toUpperCase() + part.slice(1) : part))
+    .join(" ");
+}
+
 function KindTag({ kind }: { kind: Point["kind"] }) {
   if (kind === "fact") return null;
-  return <span className={`kind-tag ${kind}`}>{kind === "analysis" ? "Analysis" : "Hypothesis"}</span>;
+  return <span className={`kind ${kind}`}>{kind === "analysis" ? "Analysis" : "Hypothesis"}</span>;
 }
 
 function PointText({ point }: { point: Point }) {
@@ -48,6 +58,16 @@ export function BriefView({ brief }: { brief: Brief }) {
   const config = RESEARCH_CONFIG[brief.type];
   const [lensId, setLensId] = useState<string | null>(null);
   const [copied, setCopied] = useState("");
+  const [active, setActive] = useState("summary");
+  const sheet = useRef<HTMLDivElement>(null);
+
+  // The paper recedes behind the Evidence Lens around the point the reader is looking at.
+  useEffect(() => {
+    const node = sheet.current;
+    if (!node || !lensId) return;
+    const top = node.getBoundingClientRect().top;
+    node.style.transformOrigin = `50% ${Math.round(window.innerHeight / 2 - top)}px`;
+  }, [lensId]);
   const numbers = useMemo(() => new Map(brief.sources.map((s, i) => [s.id, i + 1])), [brief.sources]);
   const citedBy = useMemo(() => citationIndex(brief), [brief]);
   const lens = useMemo(
@@ -68,6 +88,30 @@ export function BriefView({ brief }: { brief: Brief }) {
     { id: "sources", label: "Sources" },
   ];
 
+  // Scroll position drives the table of contents, as in a native document viewer.
+  useEffect(() => {
+    const targets = toc.map((item) => document.getElementById(item.id)).filter((el): el is HTMLElement => el !== null);
+    if (!("IntersectionObserver" in window) || targets.length === 0) return;
+    const visible = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) visible.set(entry.target.id, entry.isIntersecting ? entry.boundingClientRect.top : Infinity);
+        const next = [...visible.entries()].filter(([, top]) => top !== Infinity).sort((a, b) => a[1] - b[1])[0];
+        if (next) setActive(next[0]);
+      },
+      { rootMargin: "-80px 0px -55% 0px" },
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [brief.id]);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(""), 2600);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+
   const copy = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(briefToText(brief));
@@ -81,48 +125,53 @@ export function BriefView({ brief }: { brief: Brief }) {
     .map((field) => [field.label, brief.scope[field.name]] as const)
     .filter(([, value]) => value);
 
+  const modeLabel = brief.mode === "sample" ? "Sample" : "Live research";
+
   return (
     <LensContext.Provider value={lens}>
-      <article className="brief" aria-labelledby="brief-title">
-        <header className="brief-header">
-          <div className="brief-topline">
-            <p className="eyebrow">
-              {config.label}
-              {brief.mode === "sample" ? <span className="mode-tag">Sample</span> : <span className="mode-tag live">Live research</span>}
-            </p>
-            <div className="brief-actions no-print">
-              <button type="button" className="text-button" onClick={copy}>Copy</button>
-              <button type="button" className="text-button" onClick={() => window.print()}>Print or save PDF</button>
-            </div>
-          </div>
-          <h1 id="brief-title">{brief.title}</h1>
-          <dl className="brief-meta">
-            <div><dt>{brief.mode === "sample" ? "Prepared" : "Generated"}</dt><dd>{formatDate(brief.createdAt)}</dd></div>
-            <div><dt>Sources</dt><dd>{brief.sources.length}</dd></div>
-            {brief.model ? <div><dt>Written by</dt><dd>{brief.model}</dd></div> : null}
-            {scopeEntries.map(([label, value]) => (
-              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+      <article className={lensId ? "brief lens-open" : "brief"} aria-labelledby="brief-title">
+        <nav className="brief-toc no-print" aria-label="On this page">
+          <p className="toc-title">On this page</p>
+          <ol>
+            {toc.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} aria-current={active === item.id ? "location" : undefined}>{item.label}</a>
+              </li>
             ))}
-          </dl>
-          {brief.mode === "sample" ? (
-            <p className="sample-note">
-              This is a sample brief, written ahead of time from public sources checked by hand. It shows what Horizon produces; it was not generated just now.{" "}
-              <Link className="no-print" href={`/research/${brief.type}`}>Run your own {config.label.toLowerCase()}</Link>
-            </p>
-          ) : null}
-          <p className="sr-only" role="status" aria-live="polite">{copied}</p>
-          {copied ? <p className="fine-print no-print" aria-hidden="true">{copied}</p> : null}
-        </header>
+          </ol>
+        </nav>
 
-        <div className="brief-layout">
-          <nav className="brief-toc no-print" aria-label="On this page">
-            <p className="toc-title">On this page</p>
-            <ol>
-              {toc.map((item) => (
-                <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>
+        <div className="sheet" ref={sheet}>
+          <header className="brief-header">
+            <div className="brief-topline">
+              <div className="brief-actions no-print">
+                <button type="button" className="tool-button" onClick={copy}><Icon name={copied ? "check" : "copy"} size={17} />Copy</button>
+                <button type="button" className="tool-button" onClick={() => window.print()}><Icon name="print" size={17} />Print or save PDF</button>
+              </div>
+            </div>
+            <h1 id="brief-title" className="brief-title">{brief.title}</h1>
+            <dl className="brief-meta">
+              <div><dt>Research type</dt><dd>{config.label}</dd></div>
+              <div>
+                <dt>Status</dt>
+                <dd className={brief.mode === "sample" ? "mode" : "mode live"}><span className="mode-dot" aria-hidden="true" /><span>{modeLabel}</span></dd>
+              </div>
+              <div><dt>{brief.mode === "sample" ? "Prepared" : "Generated"}</dt><dd>{formatDate(brief.createdAt)}</dd></div>
+              <div><dt>Sources</dt><dd className="tabular">{brief.sources.length}</dd></div>
+              {brief.model ? <div><dt>Written by</dt><dd title={brief.model}>{modelName(brief.model)}</dd></div> : null}
+              {scopeEntries.map(([label, value]) => (
+                <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
               ))}
-            </ol>
-          </nav>
+            </dl>
+            {brief.mode === "sample" ? (
+              <p className="sample-note">
+                This is a sample brief, written ahead of time from public sources checked by hand. It shows what Horizon produces; it was not generated just now.{" "}
+                <Link className="no-print" href={`/research/${brief.type}`}>Run your own {config.label.toLowerCase()}</Link>
+              </p>
+            ) : null}
+            <p className="sr-only" role="status" aria-live="polite">{copied}</p>
+            {copied ? <p className="toast no-print" aria-hidden="true"><Icon name="check" size={16} />{copied}</p> : null}
+          </header>
 
           <div className="brief-body">
             <section id="summary" className="brief-summary" aria-label="Executive overview">
@@ -186,7 +235,7 @@ export function BriefView({ brief }: { brief: Brief }) {
                 <div className="opportunities">
                   {brief.opportunities.map((item, index) => (
                     <article key={index} className="opportunity">
-                      <h3><span className="opp-number">{String(index + 1).padStart(2, "0")}</span>{item.title}</h3>
+                      <h3>{item.title}</h3>
                       <dl>
                         <div><dt>Who has the problem</dt><dd>{item.who}</dd></div>
                         <div><dt>The problem</dt><dd>{item.problem}</dd></div>
@@ -207,10 +256,11 @@ export function BriefView({ brief }: { brief: Brief }) {
               <ol className="takeaways">
                 {brief.takeaways.map((item, index) => (
                   <li key={index}>
-                    <p className="takeaway-action">
-                      <span className={`priority ${item.priority}`}>{item.priority} priority</span>
-                      {item.action}
+                    <p className={`priority ${item.priority}`}>
+                      <span className="priority-meter" aria-hidden="true"><i /><i /><i /></span>
+                      {item.priority.charAt(0).toUpperCase() + item.priority.slice(1)} priority
                     </p>
+                    <p className="takeaway-action">{item.action}</p>
                     <p className="takeaway-why">{item.rationale}<Cites ids={item.sourceIds} /></p>
                   </li>
                 ))}
@@ -231,7 +281,7 @@ export function BriefView({ brief }: { brief: Brief }) {
               <ol className="source-list">
                 {brief.sources.map((source, index) => (
                   <li key={source.id}>
-                    <span className="source-number">{index + 1}</span>
+                    <span className="source-number tabular">{index + 1}</span>
                     <div>
                       <button type="button" className="source-title" onClick={() => setLensId(source.id)}>
                         {source.title}
@@ -241,7 +291,7 @@ export function BriefView({ brief }: { brief: Brief }) {
                         {source.publishedDate ? ` · ${source.publishedDate}` : ""}
                         {" · "}
                         <a href={source.url} target="_blank" rel="noopener noreferrer">
-                          Open source<span className="sr-only"> (opens in a new tab)</span>
+                          Open source<Icon name="arrowUpRight" size={13} /><span className="sr-only"> (opens in a new tab)</span>
                         </a>
                       </p>
                       <p className="print-only source-url">{source.url}</p>
@@ -273,6 +323,7 @@ function ComparisonMatrix({ brief }: { brief: Brief }) {
   return (
     <section id="comparison" className="brief-section matrix-section" aria-labelledby="matrix-h">
       <h2 id="matrix-h">{title}</h2>
+      <p className="scroll-hint no-print" aria-hidden="true">Swipe the table to compare every product<Icon name="arrowRight" size={14} /></p>
       <div className="table-wrap" tabIndex={0} role="region" aria-labelledby="matrix-h">
         <table className="matrix">
           <thead>

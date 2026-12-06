@@ -1,22 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, DM_Sans, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import "./globals.css";
 
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" });
-const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans" });
-const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+// Self-hosted OFL faces shared with the Wildborn brand. Cal Sans is a Latin subset with opsz and wght axes.
+const display = localFont({
+  src: "./fonts/CalSans.woff2",
+  variable: "--font-display",
+  weight: "400 700",
+  display: "swap",
+  fallback: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+});
+const text = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  variable: "--font-text",
+  weight: "100 900",
+  display: "swap",
+  fallback: ["ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   title: { default: "Horizon · Product research briefs", template: "%s · Horizon" },
   description: "Turn product questions into clear, evidence-backed decisions.",
 };
 
-export const viewport: Viewport = { themeColor: "#F3F3EC" };
+export const viewport: Viewport = { themeColor: "#0a0b0c", colorScheme: "dark", viewportFit: "cover" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${text.variable}`}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <SiteHeader />

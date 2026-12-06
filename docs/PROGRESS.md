@@ -11,3 +11,4 @@
 - Visual QA pass 2 (citation order, matrix note). Docs, push and ZIP.
 - Key added by the user in Vercel. Live testing found four bugs (reasoning truncation, schema property stripping, matrix label column, figures without years); all fixed with regression tests.
 - All six workflows verified live on production; real browser run verified.
+- Visual overhaul on `horizon-visual-overhaul`: Wildborn fonts (Cal Sans, Inter) self-hosted, dark stage with paper briefs, Apple-style grouped lists, tab bar on phones, Evidence Lens as a dark sheet with swipe-to-dismiss, horizon-line progress, route and sheet transitions. Independent design review: eight fixes applied (eyebrow removed, header material, no nested card, stage recedes, phone matrix affordance, sample links on phones, readable model names, neutral selection).

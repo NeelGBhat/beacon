@@ -14,9 +14,8 @@ export default function SavedBriefPage({ params }: { params: Promise<{ id: strin
   if (!brief) {
     return (
       <div className="page narrow empty-state">
-        <p className="eyebrow">Brief not found</p>
-        <h1>This brief is not saved in this browser.</h1>
-        <p>Horizon keeps your library in the browser where the research was run. It may have been deleted, or it was created on another device.</p>
+        <h1 className="title-1">This brief is not saved in this browser.</h1>
+        <p className="lede">Horizon keeps your library in the browser where the research was run. It may have been deleted, or it was created on another device.</p>
         <div className="row-actions">
           <Link className="button primary" href="/library">Open library</Link>
           <Link className="button" href="/">Start new research</Link>

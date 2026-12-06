@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
+import { Icon } from "@/components/shared/Icon";
 import { FREQUENCY_LABELS, type Frequency } from "@/lib/persistence/store";
 import type { FieldErrors } from "@/lib/research/schemas";
 import { EMPHASIS_OPTIONS, RESEARCH_CONFIG, type FieldConfig, type ResearchType } from "@/lib/research/types";
@@ -37,12 +38,12 @@ export function ScopeForm({ type, values, errors, onChange, onSubmit, onSchedule
   return (
     <form className="scope-form" onSubmit={submit} noValidate>
       <div className="examples">
-        <span className="examples-label" id="examples-label">Try an example</span>
+        <span className="examples-label" id="examples-label">Try</span>
         <div className="examples-list" role="group" aria-labelledby="examples-label">
           {config.examples.map((example) => {
             const label = example[primary[0].name];
             return (
-              <button key={label} type="button" className="chip" onClick={() => onChange({ ...example })}>
+              <button key={label} type="button" className="suggestion" onClick={() => onChange({ ...example })}>
                 {label}
               </button>
             );
@@ -50,25 +51,34 @@ export function ScopeForm({ type, values, errors, onChange, onSubmit, onSchedule
         </div>
       </div>
 
-      {[...primary, ...visibleOptional].map((field) => (
-        <Field key={field.name} field={field} value={values[field.name] ?? ""} error={errors[field.name]} onChange={set} />
-      ))}
+      <div className="group fields">
+        {[...primary, ...visibleOptional].map((field, index) => (
+          <Field key={field.name} field={field} lead={index === 0} value={values[field.name] ?? ""} error={errors[field.name]} onChange={set} />
+        ))}
+      </div>
 
       {hiddenOptional.length || hasEmphasis ? (
         <details className="refine" open={refined || undefined}>
-          <summary>Refine scope</summary>
+          <summary>
+            <Icon name="chevronRight" size={16} className="refine-chevron" />
+            Refine scope
+          </summary>
           <div className="refine-body">
-            {hiddenOptional.map((field) => (
-              <Field key={field.name} field={field} value={values[field.name] ?? ""} error={errors[field.name]} onChange={set} />
-            ))}
+            {hiddenOptional.length ? (
+              <div className="group fields">
+                {hiddenOptional.map((field) => (
+                  <Field key={field.name} field={field} value={values[field.name] ?? ""} error={errors[field.name]} onChange={set} />
+                ))}
+              </div>
+            ) : null}
             {hasEmphasis ? (
               <fieldset className="emphasis">
                 <legend>Research emphasis</legend>
-                <div className="chip-row">
+                <div className="segmented">
                   {EMPHASIS_OPTIONS.map((option) => {
                     const checked = (values.emphasis || "Balanced") === option;
                     return (
-                      <label key={option} className={checked ? "chip selected" : "chip"}>
+                      <label key={option} className={checked ? "segment selected" : "segment"}>
                         <input
                           type="radio"
                           name="emphasis"
@@ -76,7 +86,7 @@ export function ScopeForm({ type, values, errors, onChange, onSubmit, onSchedule
                           checked={checked}
                           onChange={() => set("emphasis", option === "Balanced" ? "" : option)}
                         />
-                        {option}
+                        <span>{option}</span>
                       </label>
                     );
                   })}
@@ -91,10 +101,10 @@ export function ScopeForm({ type, values, errors, onChange, onSubmit, onSchedule
 
       <div className="form-actions">
         <button className="button primary large" type="submit">
-          Generate brief <span aria-hidden="true">↗</span>
+          Generate brief <Icon name="arrowRight" size={18} />
         </button>
         <button
-          className="text-button"
+          className="button quiet"
           type="button"
           aria-expanded={scheduleOpen}
           aria-controls="schedule-panel"
@@ -103,24 +113,30 @@ export function ScopeForm({ type, values, errors, onChange, onSubmit, onSchedule
             setScheduleMessage("");
           }}
         >
+          <Icon name="schedule" size={17} />
           Schedule instead
         </button>
-        <Link className="text-button" href={`/sample/${type}`}>Read a sample</Link>
+        <Link className="button quiet" href={`/sample/${type}`}>Read a sample</Link>
       </div>
 
       {scheduleOpen ? (
-        <div className="schedule-panel" id="schedule-panel">
-          <label>
-            <span>Repeat this research</span>
-            <select value={frequency} onChange={(event) => setFrequency(event.target.value as Frequency)}>
-              {(Object.keys(FREQUENCY_LABELS) as Frequency[]).map((key) => (
-                <option key={key} value={key}>{FREQUENCY_LABELS[key]}</option>
-              ))}
-            </select>
-          </label>
-          <button className="button" type="button" onClick={() => setScheduleMessage(onSchedule(frequency) ?? "")}>
-            Save schedule
-          </button>
+        <div className="schedule-panel group" id="schedule-panel">
+          <div className="schedule-row">
+            <label className="select-label">
+              <span>Repeat this research</span>
+              <span className="select">
+                <select value={frequency} onChange={(event) => setFrequency(event.target.value as Frequency)}>
+                  {(Object.keys(FREQUENCY_LABELS) as Frequency[]).map((key) => (
+                    <option key={key} value={key}>{FREQUENCY_LABELS[key]}</option>
+                  ))}
+                </select>
+                <Icon name="chevronDown" size={16} />
+              </span>
+            </label>
+            <button className="button" type="button" onClick={() => setScheduleMessage(onSchedule(frequency) ?? "")}>
+              Save schedule
+            </button>
+          </div>
           <p className="fine-print" role="status">
             {scheduleMessage ? (
               <>{scheduleMessage} <Link href="/scheduled">View schedules</Link></>
@@ -136,11 +152,13 @@ export function ScopeForm({ type, values, errors, onChange, onSubmit, onSchedule
 
 function Field({
   field,
+  lead = false,
   value,
   error,
   onChange,
 }: {
   field: FieldConfig;
+  lead?: boolean;
   value: string;
   error?: string;
   onChange: (name: string, value: string) => void;
@@ -150,10 +168,10 @@ function Field({
   const errorId = `${id}-error`;
   const describedBy = [field.hint ? hintId : null, error ? errorId : null].filter(Boolean).join(" ") || undefined;
   return (
-    <div className={field.required ? "field required" : "field"}>
+    <div className={`field${lead ? " lead" : ""}${error ? " invalid" : ""}`}>
       <label htmlFor={id}>
         {field.label}
-        <span className="field-flag">{field.required ? "Required" : "Optional"}</span>
+        {field.required ? null : <span className="field-flag">Optional</span>}
       </label>
       <input
         id={id}
@@ -169,7 +187,7 @@ function Field({
         onChange={(event) => onChange(field.name, event.target.value)}
       />
       {field.hint ? <p className="field-hint" id={hintId}>{field.hint}</p> : null}
-      {error ? <p className="field-error" id={errorId}>{error}</p> : null}
+      {error ? <p className="field-error" id={errorId}><Icon name="alert" size={15} />{error}</p> : null}
     </div>
   );
 }
