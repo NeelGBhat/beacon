@@ -5,7 +5,7 @@
 - Source: GitHub `niya-bhat/ai-product-milestone-3`, branch `horizon-completion` (pull request into `main`), or `~/Downloads/Horizon-Prototype.zip`.
 
 ## Live research
-`OPENROUTER_API_KEY` is set in the Vercel project (Production) and live research is verified for all six workflows (see TEST_REPORT.md). Typical brief: 11 to 25 seconds, about $0.06 to $0.08.
+The OpenRouter key is set in the Vercel project as `OPENROUTER_API_KEY2` (Production and Preview; it takes precedence over `OPENROUTER_API_KEY`) and live research is verified for all six workflows (see TEST_REPORT.md). Typical brief: 11 to 25 seconds, about $0.06 to $0.08.
 
 - Keep a credit limit on the OpenRouter key. At about $0.08 per brief, $5 covers roughly 60 briefs.
 - Optional: `vercel env add HORIZON_ACCESS_CODE production`, then redeploy, to require a code for live research. Samples stay open.

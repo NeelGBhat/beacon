@@ -33,7 +33,8 @@ export type ResearchSettings = {
 };
 
 export function readSettings(env: NodeJS.ProcessEnv = process.env): ResearchSettings {
-  const apiKey = env.OPENROUTER_API_KEY?.trim();
+  // OPENROUTER_API_KEY2 holds the rotated key; it wins over the original variable when both are set.
+  const apiKey = env.OPENROUTER_API_KEY2?.trim() || env.OPENROUTER_API_KEY?.trim();
   if (!apiKey) {
     throw new ProviderError(
       "missing_key",
