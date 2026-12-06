@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useState } from "react";
+import { Icon } from "@/components/shared/Icon";
 import { PREFERENCE_LABELS, recordFeedback, type FeedbackRating } from "@/lib/persistence/store";
 import type { Brief } from "@/lib/research/schemas";
 
@@ -27,8 +28,9 @@ export function SectionFeedback({ brief, target }: { brief: Brief; target: strin
   return (
     <div className="section-feedback no-print">
       {message ? (
-        <p className="fine-print" role="status">
-          {message} <Link href="/preferences">Preferences</Link>
+        <p className="feedback-saved" role="status">
+          <Icon name="check" size={15} />
+          <span>{message} <Link href="/preferences">Preferences</Link></span>
         </p>
       ) : (
         <>
@@ -47,11 +49,11 @@ export function BriefFeedback({ brief }: { brief: Brief }) {
     <section className="brief-feedback no-print" aria-labelledby="feedback-h">
       <h2 id="feedback-h">Was this brief useful?</h2>
       <div className="row-actions">
-        <button type="button" className="button" aria-pressed={chosen === "helpful"} onClick={() => send("helpful", note)}>Helpful</button>
-        <button type="button" className="button" aria-pressed={chosen === "not-helpful"} onClick={() => send("not-helpful", note)}>Not helpful</button>
+        <button type="button" className="button" aria-pressed={chosen === "helpful"} onClick={() => send("helpful", note)}><Icon name="thumbUp" size={17} />Helpful</button>
+        <button type="button" className="button" aria-pressed={chosen === "not-helpful"} onClick={() => send("not-helpful", note)}><Icon name="thumbDown" size={17} />Not helpful</button>
       </div>
       <label className="feedback-note">
-        <span>What would make it more useful? <em>Optional</em></span>
+        <span>What would make it more useful? <span className="field-flag">Optional</span></span>
         <textarea rows={2} maxLength={500} value={note} onChange={(event) => setNote(event.target.value)} />
       </label>
       <p className="fine-print" role="status">

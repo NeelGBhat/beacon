@@ -57,3 +57,12 @@ Screens reviewed in a real browser at 375, 768, 1280 and 1440 px: home, scope fo
 - Optional comma-list fields rejected a missing value (unit tests).
 - Missing required fields said "Enter company." instead of "Enter a company." (e2e).
 - e2e suite initially ran against an unrelated app on port 3100; the config now uses its own port and never reuses an existing server.
+
+## Visual overhaul (branch `horizon-visual-overhaul`)
+The interface was rebuilt on a new design system (see DESIGN.md): a near-black stage with paper briefs, Cal Sans and Inter, no capsule shapes, no monospace. Routes, accessible names and every e2e selector were kept.
+
+- Unit + integration: 81 / 81 pass. Playwright: 21 / 21 pass (desktop and mobile projects).
+- No horizontal overflow at 320 px on home, a scope form with refinements open, a sample brief, library, schedules and preferences.
+- Screens captured at 1440 x 900 and 390 x 844: home, scope form, refine open, generation in progress, live brief, comparison matrix, takeaways, Evidence Lens (side sheet and bottom sheet), library empty and filled, preferences, inline validation, provider error. No console errors.
+- Keyboard: focus rings visible on stage and paper; print emulation shows paper only, no controls.
+- `impeccable detect` design detector: no findings. An independent design review returned "fix" with eight material items; all were applied and recaptured (see PROGRESS.md).

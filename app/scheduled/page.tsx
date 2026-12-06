@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Icon } from "@/components/shared/Icon";
 import { useStored } from "@/components/shared/useStored";
 import { formatDate } from "@/lib/briefs/text";
 import {
@@ -22,9 +23,8 @@ export default function ScheduledPage() {
   return (
     <div className="page list-page">
       <header className="page-header">
-        <p className="eyebrow">Scheduled research</p>
-        <h1>Research you repeat</h1>
-        <p className="page-lede">
+        <h1 className="title-1">Scheduled</h1>
+        <p className="lede">
           Save a research definition and how often you want it refreshed. This prototype keeps schedules in your browser and flags them when they are due. It does not run research while Horizon is closed.
         </p>
       </header>
@@ -32,7 +32,8 @@ export default function ScheduledPage() {
       {!ready ? (
         <p className="muted" role="status">Loading schedules…</p>
       ) : schedules.length === 0 ? (
-        <div className="empty-state">
+        <div className="empty-state group">
+          <Icon name="schedule" size={28} className="empty-icon" />
           <h2>No schedules yet</h2>
           <p>Open any research type, fill in the scope and choose <strong>Schedule instead</strong>.</p>
           <ul className="inline-links">
@@ -40,31 +41,34 @@ export default function ScheduledPage() {
           </ul>
         </div>
       ) : (
-        <ul className="record-list">
+        <ul className="group record-list">
           {schedules.map((schedule) => {
             const due = isDue(schedule);
             return (
               <li key={schedule.id} className="record">
                 <div className="record-main">
-                  <p className="record-kicker">{RESEARCH_CONFIG[schedule.type].label}</p>
                   <h2>{schedule.name}</h2>
+                  <p className="record-meta">{RESEARCH_CONFIG[schedule.type].label}</p>
                   <p className="record-summary">
-                    {due ? <strong className="due">Due now. </strong> : null}
+                    {due ? <strong className="due"><span className="due-dot" aria-hidden="true" />Due now. </strong> : null}
                     Next due {formatDate(nextDueDate(schedule).toISOString())}.{" "}
                     {schedule.lastRunAt ? `Last run ${formatDate(schedule.lastRunAt)}.` : "Not run yet."}
                   </p>
                   <label className="inline-select">
                     <span>Frequency</span>
-                    <select
-                      value={schedule.frequency}
-                      onChange={(e) => saveSchedule({ ...schedule, frequency: e.target.value as Frequency })}
-                    >
-                      {(Object.keys(FREQUENCY_LABELS) as Frequency[]).map((key) => <option key={key} value={key}>{FREQUENCY_LABELS[key]}</option>)}
-                    </select>
+                    <span className="select small">
+                      <select
+                        value={schedule.frequency}
+                        onChange={(e) => saveSchedule({ ...schedule, frequency: e.target.value as Frequency })}
+                      >
+                        {(Object.keys(FREQUENCY_LABELS) as Frequency[]).map((key) => <option key={key} value={key}>{FREQUENCY_LABELS[key]}</option>)}
+                      </select>
+                      <Icon name="chevronDown" size={15} />
+                    </span>
                   </label>
                 </div>
                 <div className="record-actions">
-                  <Link className="button primary" href={`/research/${schedule.type}?schedule=${encodeURIComponent(schedule.id)}&run=1`}>Run now</Link>
+                  <Link className="button primary small" href={`/research/${schedule.type}?schedule=${encodeURIComponent(schedule.id)}&run=1`}>Run now</Link>
                   <Link className="mini-button" href={`/research/${schedule.type}?schedule=${encodeURIComponent(schedule.id)}`}>Edit scope</Link>
                   {confirming === schedule.id ? (
                     <>

@@ -105,12 +105,15 @@ app/
   brief/[id]/               saved brief (browser-local)
   library/ scheduled/ preferences/
   api/research/route.ts     validation, limits, NDJSON progress stream
+components/shared/          SiteHeader (nav, phone tab bar), Icon (drawn icon set), useStored
 components/research/        ScopeForm, GenerationStatus, ResearchWorkspace
 components/briefs/          BriefView, EvidenceLens, Feedback
 lib/research/               types, schemas, prompts, sources, openrouter, engine, validation, client
 lib/persistence/store.ts    library, feedback, preferences, schedules
 lib/samples/                six curated sample briefs
 tests/unit, tests/e2e
+app/fonts/                  Cal Sans and Inter (OFL, self-hosted) with licenses
+DESIGN.md, PRODUCT.md       design system and product record
 docs/                       audit, plan, design system, editorial guide, demo guide, test report, handoff
 ```
 
