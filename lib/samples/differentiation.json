@@ -1,0 +1,355 @@
+{
+  "id": "sample-differentiation",
+  "type": "differentiation",
+  "title": "Notion vs Coda and Confluence: competitive differentiation",
+  "createdAt": "2026-12-05T12:00:00.000Z",
+  "scope": { "subject": "Notion", "competitors": "Coda, Confluence" },
+  "mode": "sample",
+  "summary": "Notion, Coda (now Superhuman Docs) and Confluence all market themselves as the place where team knowledge becomes context for AI agents, so AI messaging alone no longer separates them. The real differences are in product model and pricing: Notion blends flexible docs with databases, Coda builds app-like docs and charges only Doc Makers, and Confluence offers structured spaces and permissions tied to Jira and Rovo. Notion has the highest Capterra rating of the three but a small-business-heavy reviewer base, and its recurring complaints concern performance in large workspaces, offline access and permissions at scale.",
+  "keyFindings": [
+    {
+      "text": "All three now lead with AI context: Notion calls itself a shared brain for teams and agents, Coda has become Superhuman Docs for teams and AI, and Confluence pitches trusted context for teams and AI agents.",
+      "sourceIds": ["S1", "S3", "S5"],
+      "kind": "fact"
+    },
+    {
+      "text": "Pricing models differ more than features: Notion charges per seat, Coda charges per Doc Maker with Editors and Viewers free, and Confluence is free for up to 10 users before per-user pricing.",
+      "sourceIds": ["S2", "S4", "S6"],
+      "kind": "fact"
+    },
+    {
+      "text": "On Capterra, Notion rates 4.7 from 2,846 reviews against 4.5 for Confluence and 4.6 for Coda, but 79% of Notion's reviewers are small businesses compared with 43% for Confluence.",
+      "sourceIds": ["S7", "S8"],
+      "kind": "fact"
+    },
+    {
+      "text": "Notion's recurring weaknesses in reviews are slowdowns in large workspaces, limited offline access and permissions that are hard to manage in complex team structures.",
+      "sourceIds": ["S7", "S8"],
+      "kind": "fact"
+    }
+  ],
+  "sections": [
+    {
+      "id": "context",
+      "heading": "Competitive context",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Notion, Coda and Confluence overlap in team documentation, wikis and project knowledge. Each now frames that knowledge as context for AI, through Notion's agents and MCP, Coda's Go assistant and MCP access, and Atlassian's Rovo.",
+          "sourceIds": ["S1", "S4", "S5"],
+          "kind": "fact"
+        },
+        {
+          "text": "Coda has been renamed Superhuman Docs and sits in a suite with Grammarly, Go and Mail.",
+          "sourceIds": ["S3", "S4"],
+          "kind": "fact"
+        },
+        {
+          "text": "Because the AI story has converged, structure, governance and pricing model are now the more durable points of difference.",
+          "sourceIds": [],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "positioning",
+      "heading": "Market positioning",
+      "format": "list",
+      "points": [
+        {
+          "text": "Notion: according to Capterra reviews, best for flexible docs, wikis and lightweight project trackers in one workspace, mostly for small and midsize teams.",
+          "sourceIds": ["S7"],
+          "kind": "fact"
+        },
+        {
+          "text": "Coda: a collaborative platform that blends docs, spreadsheets and applications, used for team hubs, trackers and apps.",
+          "sourceIds": ["S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "Confluence: according to Capterra reviews, best for centralizing company knowledge in structured pages, spaces and permissions, and for mid-to-large teams that need governance and admin controls.",
+          "sourceIds": ["S7"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "differentiators",
+      "heading": "Key differentiators",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Notion's distinction is blending docs with databases, so one workspace can hold notes, project pages, wikis and lightweight systems.",
+          "sourceIds": ["S7"],
+          "kind": "fact"
+        },
+        {
+          "text": "Coda puts more logic inside the document and prices around creators: only Doc Makers pay, while Editors and Viewers are always free.",
+          "sourceIds": ["S3", "S4"],
+          "kind": "fact"
+        },
+        {
+          "text": "Confluence lists a structured page tree, page versioning and space and page permissions among its core features, and includes Rovo AI credits from the Standard plan upward.",
+          "sourceIds": ["S6"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "strengths-weaknesses",
+      "heading": "Strengths and weaknesses",
+      "format": "list",
+      "points": [
+        {
+          "text": "Notion leads Coda on Capterra for ease of use (4.4 against 4.2), but its reviewers repeatedly mention slow large pages and databases and limited offline mode.",
+          "sourceIds": ["S8"],
+          "kind": "fact"
+        },
+        {
+          "text": "Individual Coda reviews on Capterra describe formulas as complicated for non-technical users and the paid Doc Maker license as frustrating.",
+          "sourceIds": ["S8"],
+          "kind": "fact"
+        },
+        {
+          "text": "Confluence is rated well for permissions and documentation, but Capterra notes a learning curve for permission settings and complex page structures and costs that add up for larger groups.",
+          "sourceIds": ["S7"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "perception",
+      "heading": "Customer perception",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Capterra ratings are Notion 4.7 from 2,846 reviews, Coda 4.6 from 98 reviews and Confluence 4.5 from 3,725 reviews. Coda's sample is too small to compare closely.",
+          "sourceIds": ["S7", "S8"],
+          "kind": "fact"
+        },
+        {
+          "text": "The reviewer bases differ: 79% of Notion reviewers come from small businesses, while Confluence's are split between small businesses (43%) and enterprises (40%), with 52% in IT and software development.",
+          "sourceIds": ["S7"],
+          "kind": "fact"
+        },
+        {
+          "text": "These are patterns in review populations, not universal judgments, and they shift with team size, governance needs and existing tools.",
+          "sourceIds": [],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "underserved",
+      "heading": "Underserved needs",
+      "format": "list",
+      "points": [
+        {
+          "text": "Governance at scale: Capterra notes Notion lacks granular role-based or block-level permissions, which limits complex setups and larger teams.",
+          "sourceIds": ["S7"],
+          "kind": "fact"
+        },
+        {
+          "text": "Reliable offline access and fast loading of large databases, cited across Notion reviews.",
+          "sourceIds": ["S8"],
+          "kind": "fact"
+        },
+        {
+          "text": "Automation that non-technical users can build without formulas, a gap suggested by Coda reviews.",
+          "sourceIds": ["S8"],
+          "kind": "analysis"
+        },
+        {
+          "text": "A lightweight starting point for small teams that still grows into structured documentation, which neither Confluence's formal model nor Notion's open structure fully provides.",
+          "sourceIds": [],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "opportunities",
+      "heading": "Differentiation opportunities",
+      "format": "list",
+      "points": [
+        {
+          "text": "Permission presets and workspace health checks for teams growing past roughly 50 seats could let Notion compete for governance-led deals without losing flexibility.",
+          "sourceIds": ["S7"],
+          "kind": "hypothesis"
+        },
+        {
+          "text": "Clearer AI pricing could reduce friction, since some reviewers object to the cost of Notion AI and Notion reserves its Agent features for the Business plan.",
+          "sourceIds": ["S8", "S2"],
+          "kind": "hypothesis"
+        },
+        {
+          "text": "Visible improvements to offline mode and large-database performance would address the most repeated complaint in Notion reviews.",
+          "sourceIds": ["S8"],
+          "kind": "hypothesis"
+        }
+      ]
+    }
+  ],
+  "figures": [],
+  "comparison": {
+    "columns": ["Notion", "Coda (Superhuman Docs)", "Confluence"],
+    "rows": [
+      {
+        "criterion": "Core model",
+        "cells": [
+          { "value": "Flexible docs, wikis and databases in one workspace", "sourceIds": ["S7"] },
+          { "value": "Docs that blend spreadsheets and applications", "sourceIds": ["S3"] },
+          { "value": "Structured pages and spaces with permissions and version history", "sourceIds": ["S7", "S6"] }
+        ]
+      },
+      {
+        "criterion": "AI offer",
+        "cells": [
+          { "value": "Team knowledge as context for agents; Notion Agent on the Business plan", "sourceIds": ["S1", "S2"] },
+          { "value": "Go assistant and MCP access, unlimited on paid plans during beta", "sourceIds": ["S4"] },
+          { "value": "Rovo search, chat and agents from the Standard plan", "sourceIds": ["S6"] }
+        ]
+      },
+      {
+        "criterion": "Pricing unit and entry paid plan",
+        "cells": [
+          { "value": "Per seat; Plus shown at $10 per seat per month", "sourceIds": ["S2"] },
+          { "value": "Per Doc Maker; Pro $12 a month billed annually, $15 monthly", "sourceIds": ["S4"] },
+          { "value": "Per user; Standard shown at $5.78 per user per month", "sourceIds": ["S6"] }
+        ]
+      },
+      {
+        "criterion": "Free tier",
+        "cells": [
+          { "value": "Free plan for individuals", "sourceIds": ["S2"] },
+          { "value": "Free plan; Editors and Viewers free on paid plans", "sourceIds": ["S4"] },
+          { "value": "Free for up to 10 users", "sourceIds": ["S6"] }
+        ]
+      },
+      {
+        "criterion": "Capterra rating",
+        "cells": [
+          { "value": "4.7 from 2,846 reviews", "sourceIds": ["S8"] },
+          { "value": "4.6 from 98 reviews", "sourceIds": ["S8"] },
+          { "value": "4.5 from 3,725 reviews", "sourceIds": ["S7"] }
+        ]
+      },
+      {
+        "criterion": "Ecosystem ties",
+        "cells": [
+          { "value": "Google Drive, Slack, Zoom, GitHub, Figma and Zapier integrations", "sourceIds": ["S7"] },
+          { "value": "Packs plus Grammarly, Go and Mail in the Superhuman suite", "sourceIds": ["S3", "S4"] },
+          { "value": "Jira, Loom and Rovo in Atlassian's Teamwork Collection", "sourceIds": ["S5"] }
+        ]
+      }
+    ]
+  },
+  "opportunities": [],
+  "takeaways": [
+    {
+      "action": "Compare onboarding completion and time to first shared page for teams that start from a template versus a blank workspace before investing in another configuration feature.",
+      "rationale": "Notion reviewers often say setup takes significant time and that flexibility can confuse teammates who are not used to modular tools.",
+      "sourceIds": ["S8"],
+      "priority": "high"
+    },
+    {
+      "action": "Interview admins of Notion workspaces with more than 50 seats about permission and content governance pain before the next roadmap cycle.",
+      "rationale": "Capterra identifies coarse permissions as a limit for larger teams, which is where Confluence's governance positioning is strongest.",
+      "sourceIds": ["S7"],
+      "priority": "high"
+    },
+    {
+      "action": "Model what a 20-person team pays on each product when only a few people create content, and check whether per-seat pricing loses deals to Coda's Doc Maker model.",
+      "rationale": "Notion charges per seat, Coda bills only Doc Makers, and Confluence is free up to 10 users, so total cost diverges sharply by team composition.",
+      "sourceIds": ["S2", "S4", "S6"],
+      "priority": "medium"
+    },
+    {
+      "action": "Benchmark large-database load times and offline access against Coda and Confluence in a controlled test.",
+      "rationale": "Performance and offline limits are the most repeated Notion complaints in recent Capterra reviews; how Notion compares has not been measured here.",
+      "sourceIds": ["S8"],
+      "priority": "medium"
+    }
+  ],
+  "limitations": [
+    "Product and price details come from vendor pages on 5 December 2026; displayed prices depend on the billing period and team size selected.",
+    "Capterra's Coda sample is only 98 reviews, and its Confluence vs Notion comparison was last updated in September 2025.",
+    "Coda's rebrand to Superhuman Docs is recent, so its positioning and pricing may still change.",
+    "No hands-on product testing or customer interviews were performed."
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "A shared brain for your team and agents",
+      "url": "https://www.notion.com/product",
+      "publisher": "Notion",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "A shared brain for your team and agents. Notion turns your team’s knowledge into the context your AI is missing.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S2",
+      "title": "Notion Pricing Plans: Free, Plus, Business, & Enterprise",
+      "url": "https://www.notion.com/pricing",
+      "publisher": "Notion",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Free $0 per seat / month For individuals to organize personal projects and life. Sign up Plus* $10 per seat / month For small teams and professionals to work together.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S3",
+      "title": "What is Coda? The all-in-one platform for teams.",
+      "url": "https://coda.io/product",
+      "publisher": "Coda (Superhuman)",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "The collaborative all-in-one platform that blends the best of docs, spreadsheets, and applications.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S4",
+      "title": "Superhuman Docs pricing and plans",
+      "url": "https://coda.io/pricing",
+      "publisher": "Superhuman",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "As you grow into Superhuman Docs, you can invite additional members to become Editors or Doc Makers in your workspace. Editors and Viewers are always free.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S5",
+      "title": "Confluence | AI Workspace for Knowledge & Collaboration",
+      "url": "https://www.atlassian.com/software/confluence",
+      "publisher": "Atlassian",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Put every doc, thread, meeting, and decision across all your tools to work as trusted context for your team and AI agents.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S6",
+      "title": "Confluence pricing",
+      "url": "https://www.atlassian.com/software/confluence/pricing",
+      "publisher": "Atlassian",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Rovo Search, Chat, and Agents, with integrated AI-powered work features",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S7",
+      "title": "Confluence vs. Notion: Features and Cost Comparison",
+      "url": "https://www.capterra.com/compare/136446-186596/Confluence-vs-Notion",
+      "publisher": "Capterra",
+      "publishedDate": "2025-09-01",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Confluence is built for structured documentation at scale, offering advanced permissions, version history, and deep integration with Atlassian’s ecosystem.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S8",
+      "title": "Notion vs Coda: Features and Cost Comparison",
+      "url": "https://www.capterra.com/compare/186596-193164/Notion-vs-Coda",
+      "publisher": "Capterra",
+      "publishedDate": "2026-11-27",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Performance can feel slow when pages become too large or heavy. And offline mode is very limited if you work without internet.",
+      "excerptKind": "curated"
+    }
+  ]
+}

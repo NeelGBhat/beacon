@@ -1,0 +1,335 @@
+{
+  "id": "sample-company",
+  "type": "company",
+  "title": "Airbnb: a reaccelerating marketplace widening beyond homes",
+  "createdAt": "2026-12-05T12:00:00.000Z",
+  "scope": { "company": "Airbnb" },
+  "mode": "sample",
+  "summary": "Airbnb runs a two-sided travel marketplace that earns service fees on bookings, and stays still generate substantially all of its revenue. Revenue reached $12,241 million in fiscal 2025, up 10%, and growth accelerated through 2026, with Q3 2026 revenue up 19% year over year to $4.9 billion. The company is adding hotels, services and partner distribution and is building its own AI trip-planning agent. Short-term rental rules in cities such as New York and across the EU remain a structural constraint on supply.",
+  "keyFindings": [
+    {
+      "text": "In fiscal 2025 Airbnb reported revenue of $12,241 million, up 10% from $11,102 million in 2024, on Gross Booking Value of $91,273 million, up 12%, and 533 million Nights and Seats Booked.",
+      "sourceIds": ["S1"],
+      "kind": "fact"
+    },
+    {
+      "text": "Q3 2026 revenue grew 19% year over year to $4.9 billion and GBV grew 21% to $27.7 billion, with an Adjusted EBITDA margin of 52%. Management raised its full-year 2026 outlook to revenue growth in the high teens and an Adjusted EBITDA margin of about 36%.",
+      "sourceIds": ["S3"],
+      "kind": "fact"
+    },
+    {
+      "text": "New lines are growing but remain small. Hotels are on the platform in more than 60 destinations yet account for a single-digit percentage of nights booked, while services and experiences launched in May 2025.",
+      "sourceIds": ["S1", "S3"],
+      "kind": "fact"
+    },
+    {
+      "text": "AI already carries operational weight: in Q3 2026 about 40% of all customer support issues were resolved without a human agent and support cost per booking fell more than 17% year over year. A guest-facing trip-planning agent is planned for the first half of 2027.",
+      "sourceIds": ["S3"],
+      "kind": "fact"
+    },
+    {
+      "text": "The near-term story rests on reacceleration in the core homes business. Hotels, services and partner channels are better read as options on future growth than as current drivers.",
+      "sourceIds": ["S3"],
+      "kind": "analysis"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Company overview",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Founded in 2007 in San Francisco, Airbnb operates a global marketplace for stays, experiences and services in more than 220 countries and regions. Its 10-K reports over 5 million hosts and over 2.5 billion guest arrivals to date.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "Despite the wider catalogue, scale still rests on one product. Fiscal 2025 revenue was $12,241 million on GBV of $91,273 million, and substantially all revenue comes from stays.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "business-model",
+      "heading": "Business model",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Revenue consists of service fees, net of incentives and refunds. For stays, fees are a percentage of the booking value excluding taxes and vary with booking value, length of stay, geography and host type. For experiences and services Airbnb earns only a host fee, and substantially all revenue comes from stays.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "Airbnb holds guest payments until check-in and recognises its fee as revenue at that point, so revenue lags bookings. Revenue and Adjusted EBITDA have historically been highest in the third quarter and lowest in the first.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "Because revenue is a take on GBV, booking volume and take rate need to be read together. Management expects the implied take rate in Q4 2026 to be up slightly year over year.",
+          "sourceIds": ["S3"],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "heading": "Products and services",
+      "format": "list",
+      "points": [
+        {
+          "text": "Stays: host tools for pricing, scheduling and payments, a Co-Host Network, and AirCover for Hosts with property damage protection of up to $3 million per stay. Guests can use flexible payment options including Reserve Now, Pay Later.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "Services and experiences, launched in May 2025. By Q3 2026 services included meal delivery, laundry, baby gear and grocery delivery, and car rentals had become one of the most popular services.",
+          "sourceIds": ["S1", "S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "Hotels: thousands of boutique and independent hotels in more than 60 destinations. About 35% of guests whose first Airbnb booking is a hotel return to book a home.",
+          "sourceIds": ["S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "Resort day passes through ResortPass, bookable from the Services tab with or without a stay, in more than 100 destinations across the US, Canada, Mexico and the Caribbean.",
+          "sourceIds": ["S6"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "markets",
+      "heading": "Target markets",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Most of the business is concentrated in five core markets: the US, France, the UK, Canada and Australia. Airbnb says origin nights in its expansion markets grew at roughly twice the rate of core markets in 2025, and nights booked from India rose 50% year over year in Q4 2025.",
+          "sourceIds": ["S2", "S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "Every region delivered double-digit nights growth in Q3 2026. First-time booker growth accelerated to 13%, its highest since early 2022, with Gen Z growing fastest.",
+          "sourceIds": ["S3"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "position",
+      "heading": "Competitive position",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Airbnb competes for both hosts and guests. Its 10-K names online travel agencies such as Booking Holdings and Expedia Group (including Vrbo), search engines including AI-powered ones, hotel chains such as Marriott and Hilton, property management companies, and experience platforms such as Viator.",
+          "sourceIds": ["S1"],
+          "kind": "fact"
+        },
+        {
+          "text": "In October 2026 Airbnb began listing more than one million homes on Amex Travel for eligible US card members. Skift described it as Airbnb's most integrated loyalty partnership to date and its largest step toward becoming a lodging supplier.",
+          "sourceIds": ["S4", "S5"],
+          "kind": "fact"
+        },
+        {
+          "text": "Hotels and third-party distribution move Airbnb onto ground that OTAs already hold. That widens reach, but it may also weaken the distinctiveness of a brand built on unique homes.",
+          "sourceIds": ["S3", "S5"],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "developments",
+      "heading": "Recent developments",
+      "format": "list",
+      "points": [
+        {
+          "text": "5 November 2026: Q3 results with 19% revenue growth, net income of $1.9 billion and a new authorisation to repurchase up to an additional $12 billion of Class A stock.",
+          "sourceIds": ["S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "Fall 2026 product update: Connections and a Travel Map for social trip planning, Neighborhood pages starting in Paris, and a redesigned multi-listing calendar for hosts.",
+          "sourceIds": ["S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "22 October 2026: exclusive partnership with American Express bringing Airbnb listings to AmexTravel.com and the Amex Travel app.",
+          "sourceIds": ["S4"],
+          "kind": "fact"
+        },
+        {
+          "text": "2 December 2026: the ResortPass partnership, which started in May 2026 with 20 destinations, now covers more than 100.",
+          "sourceIds": ["S6"],
+          "kind": "fact"
+        }
+      ]
+    },
+    {
+      "id": "direction",
+      "heading": "Strategic direction",
+      "format": "prose",
+      "points": [
+        {
+          "text": "Airbnb's stated priorities are making the service better, bringing Airbnb to more parts of the world and expanding what it offers. Its Q4 2025 update added integrating AI into the app as a fourth focus area.",
+          "sourceIds": ["S1", "S2"],
+          "kind": "fact"
+        },
+        {
+          "text": "The company is building its own AI agent to help guests plan and book trips, composing maps, photos and comparisons rather than a chat window, with rollout planned for the first half of 2027.",
+          "sourceIds": ["S3"],
+          "kind": "fact"
+        },
+        {
+          "text": "The agent is partly a defence against general AI assistants, which the 10-K already lists as competitors. Airbnb's argument is that it owns the reservation, payment and support, which outside agents cannot easily replicate.",
+          "sourceIds": ["S1", "S3"],
+          "kind": "analysis"
+        }
+      ]
+    },
+    {
+      "id": "strengths-risks",
+      "heading": "Strengths and risks",
+      "format": "list",
+      "points": [
+        {
+          "text": "Strength: growth is accelerating at scale, including in all five core markets, which Airbnb attributes to many product changes rather than any single feature.",
+          "sourceIds": ["S3"],
+          "kind": "analysis"
+        },
+        {
+          "text": "Risk: New York City's Local Law 18 requires hosts to register and bars platforms from processing transactions for unregistered short-term rentals. Airbnb's 10-K describes the 2023 rules as a de facto ban.",
+          "sourceIds": ["S1", "S7"],
+          "kind": "fact"
+        },
+        {
+          "text": "Risk: EU Regulation 2024/1028 on short-term rental registration and data sharing became applicable on 20 May 2026, giving authorities better data to regulate rentals.",
+          "sourceIds": ["S8"],
+          "kind": "fact"
+        },
+        {
+          "text": "Risk: with most business in five countries, a regulatory or demand shock in a core market would weigh heavily. Management also flagged that it is monitoring developments in EMEA.",
+          "sourceIds": ["S2", "S3"],
+          "kind": "analysis"
+        }
+      ]
+    }
+  ],
+  "figures": [],
+  "comparison": { "columns": [], "rows": [] },
+  "opportunities": [],
+  "takeaways": [
+    {
+      "action": "When adding a new category to a marketplace, measure whether a first booking in that category leads to a booking in the core product, not only its own volume.",
+      "rationale": "Airbnb reports that about 35% of guests whose first booking is a hotel return to book a home, and almost half of experiences bookings in Q4 2025 were not attached to a stay. Cross-category conversion is how it justifies these lines.",
+      "sourceIds": ["S2", "S3"],
+      "priority": "high"
+    },
+    {
+      "action": "Report AI support performance as resolution without a human across all issues, paired with cost per contact or per booking.",
+      "rationale": "Airbnb moved from about a third of issues resolved within its AI assistant in Q4 2025 to about 40% of all support issues in Q3 2026, and paired this with a fall of more than 17% in support cost per booking.",
+      "sourceIds": ["S2", "S3"],
+      "priority": "medium"
+    },
+    {
+      "action": "Treat host registration and data-sharing obligations as product requirements in onboarding for any rental marketplace operating in New York or the EU.",
+      "rationale": "New York requires platforms to block unregistered rentals, and the EU framework on registration and data sharing has applied since 20 May 2026.",
+      "sourceIds": ["S7", "S8"],
+      "priority": "high"
+    },
+    {
+      "action": "Evaluate partner distribution such as the Amex channel as an experiment, comparing conversion and repeat rates with direct bookings before scaling.",
+      "rationale": "Skift notes that earlier airline loyalty deals mostly sent members to Airbnb through a tracked link, while the Amex deal places Airbnb search inside a third-party booking flow. Its effect on direct relationships is not yet reported.",
+      "sourceIds": ["S4", "S5"],
+      "priority": "low"
+    }
+  ],
+  "limitations": [
+    "Most evidence is company-reported, from the 10-K and Airbnb Newsroom posts. Adjusted EBITDA is a non-GAAP measure.",
+    "Q3 2026 figures come from Airbnb's newsroom summary, which rounds to one decimal, not from the full shareholder letter or 10-Q.",
+    "There is no independent data here on market share, host economics or guest satisfaction, so the competitive position relies largely on Airbnb's own disclosures and one trade publication.",
+    "The regulatory sources describe the rules, not their measured effect on Airbnb's supply or revenue."
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Airbnb, Inc. Annual Report on Form 10-K for fiscal year 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm",
+      "publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+      "publishedDate": "2026-02-12",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Our revenue consists of service fees, net of incentives and refunds, charged to our customers. For stays, service fees, which are charged to customers as a percentage of the value of the booking, excluding taxes, vary based on factors specific to the booking",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S2",
+      "title": "Airbnb Q4 2025 financial results",
+      "url": "https://news.airbnb.com/airbnb-q4-2025-financial-results/",
+      "publisher": "Airbnb Newsroom",
+      "publishedDate": "2026-02-12",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Airbnb is still in the early stages of global growth. While we operate in more than 220 countries and regions, the majority of our business is concentrated in five countries, highlighting the significant opportunity ahead.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S3",
+      "title": "Airbnb Q3 2026 financial results",
+      "url": "https://news.airbnb.com/airbnb-q3-2026-financial-results/",
+      "publisher": "Airbnb Newsroom",
+      "publishedDate": "2026-11-05",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "In Q3, revenue grew 19% year-over-year to $4.9 billion. GBV grew 21% year-over-year to $27.7 billion, driven by strong demand and moderately higher Average Daily Rate (“ADR”). Nights and Seats Booked grew 16% year-over-year.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S4",
+      "title": "Introducing a new way to book stays and unlock benefits through American Express Travel",
+      "url": "https://news.airbnb.com/introducing-a-new-way-to-book-stays-through-american-express-travel",
+      "publisher": "Airbnb Newsroom",
+      "publishedDate": "2026-10-22",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "For the first time, guests will be able to browse more than one million Airbnb listings on AmexTravel.com or in the Amex Travel App™.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S5",
+      "title": "Airbnb Can Now Be Booked Through Amex Travel in Its Deepest Loyalty Tie-Up Yet",
+      "url": "https://skift.com/2026/10/22/airbnb-can-now-be-booked-through-amex-travel-in-its-deepest-loyalty-tie-up-yet/",
+      "publisher": "Skift",
+      "publishedDate": "2026-10-22",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "This is Airbnb’s most integrated loyalty partnership to date, and largest step toward becoming a lodging supplier. The tie-up goes further than the airline loyalty deals Airbnb has run for a decade with Qantas, Delta and British Airways, which mostly amount to a tracked link that sends members to Airbnb.com.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S6",
+      "title": "Pools, spas, and cabanas are now bookable on Airbnb with ResortPass",
+      "url": "https://news.airbnb.com/pools-spas-and-cabanas-are-now-bookable-on-airbnb-with-resortpass/",
+      "publisher": "Airbnb Newsroom",
+      "publishedDate": "2026-12-02",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Through a new partnership with ResortPass, guests in over 100 destinations across the US, Canada, Mexico, and the Caribbean can browse and book luxury pool days, cabanas, daybeds, gym passes, spa treatments, and more at nearby resorts, right from the Airbnb app.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S7",
+      "title": "Short-Term Rental Registration Law",
+      "url": "https://www.nyc.gov/site/specialenforcement/registration-law/registration.page",
+      "publisher": "NYC Mayor's Office of Special Enforcement",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "The law requires short-term rental hosts to register with the Mayor's Office of Special Enforcement (OSE), and prohibits booking service platforms (such as Airbnb, VRBO, Booking.com, and others) from processing transactions for unregistered short-term rentals.",
+      "excerptKind": "curated"
+    },
+    {
+      "id": "S8",
+      "title": "EU regulation on data collection and sharing for short-term accommodation rentals",
+      "url": "https://transition-pathways.europa.eu/tourism/legislation/eu-regulation-data-collection-and-sharing-short-term-accommodation-rentals",
+      "publisher": "EU Tourism Platform (European Commission)",
+      "publishedDate": "2024-08-17",
+      "retrievedAt": "2026-12-05",
+      "excerpt": "Regulation (EU) 2024/1028, adopted on 11 April 2024, aims to enhance transparency and data availability in the short-term rental market by improving coordination and data sharing among EU member states. It must be implemented by 20 May 2026.",
+      "excerptKind": "curated"
+    }
+  ]
+}

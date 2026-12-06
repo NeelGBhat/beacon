@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T01:11:22.177796+00:00",
+  "title": "Design System: Horizon",
+  "extensions": {
+    "colorMeta": {
+      "stage": {
+        "role": "neutral",
+        "displayName": "Stage Black",
+        "canonical": "#0a0b0c",
+        "tonalRamp": [
+          "#050606",
+          "#0a0b0c",
+          "#121415",
+          "#1a1c1e",
+          "#24272a",
+          "#33373b",
+          "#4a4f53",
+          "#6b7075"
+        ]
+      },
+      "stage-1": {
+        "role": "neutral",
+        "displayName": "Graphite 1",
+        "canonical": "#121415"
+      },
+      "stage-2": {
+        "role": "neutral",
+        "displayName": "Graphite 2",
+        "canonical": "#1a1c1e"
+      },
+      "stage-3": {
+        "role": "neutral",
+        "displayName": "Graphite 3",
+        "canonical": "#24272a"
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline (8% white)",
+        "canonical": "rgb(255 255 255 / 0.08)"
+      },
+      "hair-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline (15% white)",
+        "canonical": "rgb(255 255 255 / 0.15)"
+      },
+      "light": {
+        "role": "neutral",
+        "displayName": "Stage Light",
+        "canonical": "#eceee9",
+        "tonalRamp": [
+          "#3c3f3c",
+          "#5a5e5a",
+          "#7a7f7b",
+          "#a9b0ab",
+          "#c9cfcb",
+          "#dfe2de",
+          "#eceee9",
+          "#f7f8f6"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim",
+        "canonical": "#a9b0ab"
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint",
+        "canonical": "#868d88"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f4f1ea",
+        "tonalRamp": [
+          "#4a463d",
+          "#6e695d",
+          "#948e80",
+          "#bdb7a8",
+          "#d9d4c7",
+          "#ebe7dd",
+          "#f4f1ea",
+          "#fbfaf6"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "#ebe7dd"
+      },
+      "paper-3": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#fbfaf6"
+      },
+      "paper-line": {
+        "role": "neutral",
+        "displayName": "Paper Rule",
+        "canonical": "rgb(20 26 23 / 0.12)"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Green-Black Ink",
+        "canonical": "#141a17",
+        "tonalRamp": [
+          "#0a0d0b",
+          "#141a17",
+          "#2b322e",
+          "#48514c",
+          "#636b66",
+          "#8a918c",
+          "#b4bab6",
+          "#dde1de"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#48514c"
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#636b66"
+      },
+      "red": {
+        "role": "primary",
+        "displayName": "Evidence Red",
+        "canonical": "#e5484d",
+        "tonalRamp": [
+          "#5c0f16",
+          "#8a1622",
+          "#b3132e",
+          "#d0263a",
+          "#e5484d",
+          "#ff8f73",
+          "#ffb3b0",
+          "#ffd9cc"
+        ]
+      },
+      "red-ink": {
+        "role": "primary",
+        "displayName": "Citation Ink Red",
+        "canonical": "#b3132e"
+      },
+      "red-wash": {
+        "role": "primary",
+        "displayName": "Citation Wash",
+        "canonical": "rgb(179 19 46 / 0.08)"
+      },
+      "error-on-stage": {
+        "role": "secondary",
+        "displayName": "Error Salmon",
+        "canonical": "#ff9592"
+      },
+      "amber-ink": {
+        "role": "secondary",
+        "displayName": "Hypothesis Amber",
+        "canonical": "#8a5a00"
+      },
+      "analysis-ink": {
+        "role": "secondary",
+        "displayName": "Analysis Blue",
+        "canonical": "#2d5d86"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home question. Once per screen at most."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles on the stage."
+      },
+      "brief-title": {
+        "displayName": "Brief Title",
+        "purpose": "Title on the paper sheet, max 22ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Brief section headings, generation status, Lens source title."
+      },
+      "row-title": {
+        "displayName": "Row Title",
+        "purpose": "Grouped-list row titles, opportunity headings, library records."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One dim line under a page title, max 58ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All working text on the stage."
+      },
+      "body-paper": {
+        "displayName": "Body Paper",
+        "purpose": "Reading text on paper; findings step up to 18px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sentence-case field labels and metadata terms."
+      },
+      "cite": {
+        "displayName": "Cite",
+        "purpose": "Citation numbers only, tabular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-on-stage",
+        "value": "0 40px 90px -30px rgb(0 0 0 / 0.7), 0 1px 0 rgb(255 255 255 / 0.06)",
+        "purpose": "The brief sheet lying on the stage."
+      },
+      {
+        "name": "paper-fragment",
+        "value": "0 30px 60px -30px rgb(0 0 0 / 0.8)",
+        "purpose": "Sample quotation card on home."
+      },
+      {
+        "name": "lens-over-paper",
+        "value": "-40px 0 100px -20px rgb(0 0 0 / 0.6)",
+        "purpose": "Evidence Lens side sheet; phone bottom sheet uses 0 -30px 80px -20px rgb(0 0 0 / 0.6)."
+      },
+      {
+        "name": "toast",
+        "value": "0 16px 40px -12px rgb(0 0 0 / 0.6)",
+        "purpose": "Transient confirmations."
+      },
+      {
+        "name": "segment-thumb",
+        "value": "0 1px 2px rgb(0 0 0 / 0.45), inset 0 0.5px 0 rgb(255 255 255 / 0.1)",
+        "purpose": "Selected segment in the segmented control."
+      },
+      {
+        "name": "horizon-sun",
+        "value": "0 0 0 3px rgb(229 72 77 / 0.18), 0 0 18px 4px rgb(255 120 90 / 0.4)",
+        "purpose": "Glow of the light at the leading edge of the horizon line."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--light); outline-offset: 2px",
+        "purpose": "Global focus-visible; ink outline on paper."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Default for presses, route entrance, chevrons, horizon progress."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Looping beat of the active step marker."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Sheets: paper rise (680ms), Lens open (460ms, 500ms on phones), stage recede."
+      },
+      {
+        "name": "route-in",
+        "value": "460ms ease-out; from opacity 0, translateY(10px), blur(5px)",
+        "purpose": "Every navigation via app/template.tsx."
+      },
+      {
+        "name": "press",
+        "value": "transform scale(0.97) in 140ms ease-out",
+        "purpose": "Button press; small controls 0.92 to 0.96."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "fade-in 200ms ease",
+        "purpose": "Replaces every entrance, sheet and scan under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 719px"
+      },
+      {
+        "name": "home-stack",
+        "value": "max-width: 959px"
+      },
+      {
+        "name": "brief-no-toc",
+        "value": "max-width: 1099px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one forward action per view, light on stage.",
+      "html": "<button class=\"ds-btn-primary\">Start research <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 24px; border-radius: 14px; border: 1px solid var(--light, #eceee9); background: var(--light, #eceee9); color: var(--stage, #0a0b0c); font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 550; letter-spacing: -0.009em; cursor: pointer; transition: transform 140ms cubic-bezier(0.23,1,0.32,1), background-color 160ms ease; } .ds-btn-primary svg { transition: transform 200ms cubic-bezier(0.23,1,0.32,1); } .ds-btn-primary:hover { background: #fff; border-color: #fff; } .ds-btn-primary:hover svg { transform: translateX(2px); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid var(--light, #eceee9); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Graphite button with a strong hairline for secondary actions on the stage.",
+      "html": "<button class=\"ds-btn-secondary\">Schedule</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--hair-strong, rgb(255 255 255 / 0.15)); background: var(--stage-2, #1a1c1e); color: var(--light, #eceee9); font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 550; letter-spacing: -0.009em; cursor: pointer; transition: transform 140ms cubic-bezier(0.23,1,0.32,1), background-color 160ms ease; } .ds-btn-secondary:hover { background: var(--stage-3, #24272a); } .ds-btn-secondary:active { transform: scale(0.97); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--light, #eceee9); outline-offset: 2px; }"
+    },
+    {
+      "name": "Grouped List",
+      "kind": "custom",
+      "refersTo": "grouped-list",
+      "description": "Apple inset grouped list of research types with inset hairline separators.",
+      "html": "<ul class=\"ds-group\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-row-text\"><span class=\"ds-row-title\">Industry brief</span><span class=\"ds-row-desc\">Size a market, map its players and see the forces moving it.</span></span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-chev\"><path d=\"m9.5 6 6 6-6 6\"/></svg></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-row-text\"><span class=\"ds-row-title\">Product brief</span><span class=\"ds-row-desc\">Understand what a product does, who buys it and what they say.</span></span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-chev\"><path d=\"m9.5 6 6 6-6 6\"/></svg></a></li></ul>",
+      "css": ".ds-group { list-style: none; margin: 0; padding: 0; max-width: 520px; background: var(--stage-1, #121415); border: 1px solid var(--hair, rgb(255 255 255 / 0.08)); border-radius: 18px; overflow: hidden; } .ds-group > li { position: relative; } .ds-group > li + li::before { content: ''; position: absolute; top: 0; left: 20px; right: 0; height: 1px; background: var(--hair, rgb(255 255 255 / 0.08)); } .ds-row { display: flex; align-items: center; gap: 16px; padding: 19px 20px 19px 22px; text-decoration: none; transition: background-color 180ms ease; } .ds-row:hover { background: var(--stage-2, #1a1c1e); } .ds-row:active { background: var(--stage-3, #24272a); } .ds-row:focus-visible { outline: 2px solid var(--light, #eceee9); outline-offset: -3px; } .ds-row-text { display: grid; gap: 3px; flex: 1; } .ds-row-title { font-family: 'Cal Sans', Inter, sans-serif; font-size: 1.28rem; line-height: 1.2; letter-spacing: -0.012em; color: var(--light, #eceee9); } .ds-row-desc { color: var(--dim, #a9b0ab); font-family: Inter, sans-serif; font-size: 14.5px; line-height: 1.45; } .ds-chev { color: var(--faint, #868d88); transition: transform 220ms cubic-bezier(0.23,1,0.32,1), color 180ms ease; } .ds-row:hover .ds-chev { transform: translateX(3px); color: var(--light, #eceee9); }"
+    },
+    {
+      "name": "Grouped Field",
+      "kind": "input",
+      "refersTo": "grouped-field",
+      "description": "Label-over-value text field living inside a grouped list.",
+      "html": "<div class=\"ds-fields\"><label class=\"ds-field\"><span>Market</span><input placeholder=\"Smart rings\"></label><label class=\"ds-field\"><span>Region <em>Optional</em></span><input placeholder=\"Global\"></label></div>",
+      "css": ".ds-fields { max-width: 520px; background: var(--stage-1, #121415); border: 1px solid var(--hair, rgb(255 255 255 / 0.08)); border-radius: 18px; overflow: hidden; } .ds-field { display: grid; gap: 4px; padding: 14px 20px 15px; transition: background-color 160ms ease; } .ds-field + .ds-field { border-top: 1px solid var(--hair, rgb(255 255 255 / 0.08)); } .ds-field span { display: flex; justify-content: space-between; color: var(--dim, #a9b0ab); font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; } .ds-field em { font-style: normal; color: var(--faint, #868d88); font-size: 12.5px; } .ds-field input { background: transparent; border: 0; padding: 3px 0 1px; color: var(--light, #eceee9); font-family: Inter, sans-serif; font-size: 17px; letter-spacing: -0.013em; outline: none; } .ds-field input::placeholder { color: var(--faint, #868d88); } .ds-field:focus-within { background: var(--stage-2, #1a1c1e); box-shadow: inset 0 0 0 1.5px rgb(236 238 233 / 0.55); }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segment-selected",
+      "description": "Emphasis choice with a raised graphite thumb.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-segment is-on\" role=\"radio\" aria-checked=\"true\">Balanced</button><button class=\"ds-segment\" role=\"radio\" aria-checked=\"false\">Market</button><button class=\"ds-segment\" role=\"radio\" aria-checked=\"false\">Customers</button></div>",
+      "css": ".ds-seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px; border-radius: 11px; background: var(--stage-2, #1a1c1e); border: 1px solid var(--hair, rgb(255 255 255 / 0.08)); } .ds-segment { height: 32px; padding: 0 14px; border: 0; border-radius: 8px; background: transparent; color: var(--dim, #a9b0ab); font-family: Inter, sans-serif; font-size: 13.5px; font-weight: 500; cursor: pointer; transition: background-color 200ms cubic-bezier(0.23,1,0.32,1), color 160ms ease; } .ds-segment:hover { color: var(--light, #eceee9); } .ds-segment.is-on { background: #33373b; color: var(--light, #eceee9); box-shadow: 0 1px 2px rgb(0 0 0 / 0.45), inset 0 0.5px 0 rgb(255 255 255 / 0.1); } .ds-segment:focus-visible { outline: 2px solid var(--light, #eceee9); outline-offset: 1px; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Opaque stage header with wordmark and four links; becomes a bottom tab bar on phones.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-wordmark\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M5.5 15a6.5 6.5 0 0 1 13 0z\" fill=\"currentColor\"/><path d=\"M2.5 17.75h19\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>Horizon</a><nav><a href=\"#\" aria-current=\"page\">New research</a><a href=\"#\">Library</a><a href=\"#\">Scheduled</a><a href=\"#\">Preferences</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 56px; padding: 0 24px; background: var(--stage, #0a0b0c); border-bottom: 1px solid var(--hair, rgb(255 255 255 / 0.08)); } .ds-wordmark { display: inline-flex; align-items: center; gap: 9px; color: var(--light, #eceee9); text-decoration: none; font-family: 'Cal Sans', Inter, sans-serif; font-size: 19px; letter-spacing: -0.01em; } .ds-nav nav { display: flex; gap: 2px; } .ds-nav nav a { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 9px; color: var(--dim, #a9b0ab); text-decoration: none; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; transition: color 160ms ease, background-color 160ms ease; } .ds-nav nav a:hover { color: var(--light, #eceee9); } .ds-nav nav a[aria-current=page] { color: var(--light, #eceee9); background: var(--stage-2, #1a1c1e); } .ds-nav a:focus-visible { outline: 2px solid var(--light, #eceee9); outline-offset: 2px; }"
+    },
+    {
+      "name": "Citation Chip on Paper",
+      "kind": "chip",
+      "refersTo": "cite",
+      "description": "The evidence mark inside a paper finding; opens the Evidence Lens.",
+      "html": "<div class=\"ds-paper\"><p>Oura held 67.0% of smart ring shipments in Q2 2026.<span class=\"ds-cites\"><button class=\"ds-cite\" aria-label=\"Show source 3\">3</button><button class=\"ds-cite\" aria-label=\"Show source 5\">5</button></span></p></div>",
+      "css": ".ds-paper { max-width: 520px; padding: 24px 28px; border-radius: 18px; background: var(--paper, #f4f1ea); color: var(--ink, #141a17); font-family: Inter, sans-serif; font-size: 18px; line-height: 1.55; letter-spacing: -0.015em; } .ds-paper p { margin: 0; } .ds-cites { display: inline-flex; gap: 3px; margin-left: 5px; vertical-align: 2px; } .ds-cite { min-width: 20px; height: 19px; padding: 0 5px; border: 0; border-radius: 6px; background: var(--red-wash, rgb(179 19 46 / 0.08)); color: var(--red-ink, #b3132e); font-family: Inter, sans-serif; font-size: 11.5px; font-weight: 650; line-height: 19px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-cite:hover { background: var(--red-ink, #b3132e); color: #fff; } .ds-cite:active { transform: scale(0.92); } .ds-cite:focus-visible { outline: 2px solid var(--ink, #141a17); outline-offset: 2px; }"
+    },
+    {
+      "name": "Horizon Line",
+      "kind": "custom",
+      "refersTo": "horizon-line",
+      "description": "The signature: a hairline whose light marks research progress.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-horizon\" style=\"--progress:0.36\"><span></span></div></div>",
+      "css": ".ds-stage { padding: 40px 32px; background: var(--stage, #0a0b0c); } .ds-horizon { position: relative; height: 1px; max-width: 420px; background: var(--hair-strong, rgb(255 255 255 / 0.15)); } .ds-horizon > span { position: absolute; inset: 0 auto 0 0; width: calc(var(--progress) * 100%); background: linear-gradient(90deg, rgb(229 72 77 / 0) 0%, rgb(229 72 77 / 0.55) 45%, #ff8f73 100%); transition: width 1100ms cubic-bezier(0.23,1,0.32,1); } .ds-horizon > span::after { content: ''; position: absolute; right: -4px; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: #ffd9cc; box-shadow: 0 0 0 3px rgb(229 72 77 / 0.18), 0 0 18px 4px rgb(255 120 90 / 0.4); } .ds-stage:hover .ds-horizon > span { width: 72%; }"
+    },
+    {
+      "name": "Paper Sheet",
+      "kind": "card",
+      "refersTo": "paper-sheet",
+      "description": "The brief document rising over the stage.",
+      "html": "<div class=\"ds-stage2\"><article class=\"ds-sheet\"><h1>Smart rings, 2026</h1><p>Specialists lead the ring category while ecosystem players lead wearables overall.</p></article></div>",
+      "css": ".ds-stage2 { padding: 32px; background: var(--stage, #0a0b0c); } .ds-sheet { max-width: 560px; padding: 40px 44px; border-radius: 28px; background: var(--paper, #f4f1ea); color: var(--ink, #141a17); box-shadow: 0 40px 90px -30px rgb(0 0 0 / 0.7), 0 1px 0 rgb(255 255 255 / 0.06); } .ds-sheet h1 { margin: 0 0 16px; font-family: 'Cal Sans', Inter, sans-serif; font-weight: 400; font-size: 2.4rem; line-height: 1.06; letter-spacing: -0.008em; } .ds-sheet p { margin: 0; font-family: Inter, sans-serif; font-size: 1.2rem; line-height: 1.5; letter-spacing: -0.018em; font-weight: 450; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dark Instrument and the Paper Document",
+    "overview": "Horizon is a near-black working stage that hands you a warm paper sheet. Everything you operate (choosing a research type, defining scope, watching the research run, filing briefs, setting schedules) happens on the stage in Apple-native forms: inset grouped lists, a segmented control, an opaque top bar that becomes a bottom tab bar on phones. Every brief arrives as paper rising over that stage, and evidence opens as a dark sheet over the paper. Three materials, stacked in one order: stage, paper, lens.\n\nThe stage carries a fine static fractal grain (3.5% alpha) and raises surfaces by tone, not by shadow: stage, then graphite steps, then hairlines at 8% and 15% white. Paper is the only light surface in the system and is reserved for the document a PM keeps, prints and pastes. Red is the evidence mark: citations and the research progress light. Its rarity is how a reader learns that red means \"checkable\".\n\nDensity is Apple Settings density: 20 px row insets, 42 px controls, generous page air around tight lists. Motion is short and physical: routes rise and unblur, the sheet rises on a drawer curve while the stage dims, controls press to 0.97. Reduced motion, reduced transparency and increased contrast all have explicit fallbacks.",
+    "keyCharacteristics": [
+      "Near-black grained stage (stage) with tonal graphite surfaces and white hairlines; no decorative gradients.",
+      "Warm paper sheet with green-black ink for every brief; the paper is also the print output.",
+      "Cal Sans display at weight 400 with optical sizing; Inter text with cv11 and ss03, tabular numerals where numbers align.",
+      "Rounded rectangles on a 6 / 9 / 12 / 18 / 28 px scale; never capsules.",
+      "Red only for evidence marks, plus a lighter red for errors on the stage.",
+      "One signature: the horizon line, a single hairline whose light travels as research progresses."
+    ],
+    "rules": [
+      {
+        "name": "The Evidence Red Rule",
+        "body": "Red marks something you can check: a citation, or the research light that is gathering sources. It is never a brand fill, a button color, or a heading accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Materials Rule",
+        "body": "Stage surfaces use stage tokens; paper surfaces use paper tokens. Controls placed on paper switch to their paper variant (paper-3 fill, paper-line border, ink text); they never carry stage graphite onto the sheet.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Weight Display Rule",
+        "body": "Cal Sans is always weight 400. Hierarchy in display type comes from size and optical sizing, not from bolding.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Small Caps Rule",
+        "body": "Labels are sentence-case Inter at 12.5 to 13px, weight 500. There are no uppercase eyebrows, no tracked-out kickers and no \"01\" numbering anywhere.",
+        "section": "typography"
+      },
+      {
+        "name": "The Material Shadow Rule",
+        "body": "A shadow means one sheet is lying on another. Grouped lists, buttons, inputs and banners are flat; they separate by tone and hairline.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Recede Rule",
+        "body": "Whatever opens on top pushes the layer beneath back (dim, slight scale). Never stack a new layer without receding the old one.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the stage tonal: separate surfaces with stage-1 to stage-3 and 8% or 15% white hairlines, not shadows.",
+      "Do put every brief, and only briefs and their fragments, on paper with ink text.",
+      "Do reserve red for citations and the research light; use error salmon with an icon for errors on the stage.",
+      "Do use inset grouped lists (18 px radius, 20 px row inset, inset hairline separators) for any list of choices or records.",
+      "Do set display type in Cal Sans at weight 400 and labels in sentence-case Inter 13 px weight 500.",
+      "Do use tabular numerals wherever numbers sit in columns or progress (cites, figures, step details, source counts).",
+      "Do give every opening layer the recede treatment and a reduced-motion fallback that fades in 200 ms.",
+      "Do draw icons from the single 24 px, 1.6 stroke, round-cap family in the shared Icon component."
+    ],
+    "donts": [
+      "Don't use pill or capsule shapes for any control, chip or tag.",
+      "Don't use monospace type or zero-padded \"01\" style numbering.",
+      "Don't add uppercase eyebrows or tracked-out kickers above headings.",
+      "Don't fill buttons, headings or backgrounds with red.",
+      "Don't put stage graphite controls on the paper sheet, or paper tones on the stage.",
+      "Don't add shadows to flat stage components such as lists, buttons, inputs or banners.",
+      "Don't use em dashes in interface copy."
+    ]
+  }
+}
