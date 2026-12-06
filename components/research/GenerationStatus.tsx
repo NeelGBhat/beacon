@@ -52,7 +52,7 @@ export function GenerationStatus({ stages, onCancel }: { stages: StageState; onC
       <p className="visually-hidden" role="status" aria-live="polite">{steps[position]?.label}</p>
       <div className="generation-footer">
         <p className="fine-print">
-          <span className="tabular">{seconds}s</span> elapsed. Live research usually takes under two minutes.
+          <span className="tabular">{seconds}s</span> elapsed. Live research usually takes under 30 seconds.
         </p>
         <button className="text-button" type="button" onClick={onCancel}>Cancel</button>
       </div>

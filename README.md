@@ -32,7 +32,7 @@ Scope (Zod)  ->  Retrieval  ->  Synthesis  ->  Validation  ->  Brief
 1. **Scope.** Inputs are trimmed, length-limited and validated per type (`lib/research/schemas.ts`).
 2. **Retrieval.** Two complementary search queries run through the OpenRouter web plugin. Only URLs returned in `url_citation` annotations become sources. They are deduplicated, stripped of tracking parameters, filtered for private addresses, and numbered S1..Sn (`lib/research/sources.ts`).
 3. **Synthesis.** The model receives the sources inside an `<evidence>` block marked as untrusted, plus type-specific instructions and any saved reader preferences, and must return JSON matching a strict schema (`lib/research/prompts.ts`).
-4. **Validation.** Every cited ID must exist in the evidence set, facts must cite something, required sections must be present, comparison rows must match their columns, figures need units and sources. Unsourced matrix cells become "Not verified". One repair call is allowed; if it still fails, nothing is shown (`lib/research/validation.ts`, `lib/research/engine.ts`).
+4. **Validation.** Every cited ID must exist in the evidence set, facts must cite something, numbers in key findings and figures must appear in the cited excerpts, figures need a year, required sections must be present, comparison rows must match their columns, figures need units and sources. Unsourced matrix cells become "Not verified". One repair call is allowed; if it still fails, nothing is shown (`lib/research/validation.ts`, `lib/research/engine.ts`).
 5. **Presentation.** Citations open the **Evidence Lens**: title, publisher, dates, the excerpt (labelled as a search snippet or a hand-checked sample excerpt), every claim in the brief that cites it, and a link to the original.
 
 A citation shows which retrieved source supports a statement. It is not a guarantee the statement is correct, and Horizon does not read full pages during live research.
@@ -116,7 +116,7 @@ docs/                       audit, plan, design system, editorial guide, demo gu
 
 ## Known limitations
 
-- Live research quality depends on what the search engine returns; Horizon sees snippets, not full pages.
+- Live research quality depends on what the search engine returns; Horizon sees snippets, not full pages. Numbers are checked against cited excerpts; non-numeric wording is not.
 - Rate limiting is in-memory per instance. The OpenRouter spending cap is the real cost control.
 - Library, feedback and schedules live in one browser and are not shareable. There are no accounts.
 - Scheduling is a reminder system, not background automation.

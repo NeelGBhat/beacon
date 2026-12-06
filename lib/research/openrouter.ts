@@ -62,6 +62,8 @@ export type UrlCitation = { url: string; title?: string; content?: string };
 
 export type ChatResult = {
   content: string;
+  finishReason?: string;
+  usage?: Record<string, unknown>;
   citations: UrlCitation[];
   model: string;
   costUsd?: number;
@@ -126,8 +128,9 @@ export function parseChatPayload(payload: unknown): ChatResult {
   const data = payload as {
     model?: string;
     error?: { message?: string };
-    usage?: { cost?: number };
+    usage?: { cost?: number } & Record<string, unknown>;
     choices?: Array<{
+      finish_reason?: string;
       message?: {
         content?: string | null;
         annotations?: Array<{ type?: string; url_citation?: UrlCitation }>;
@@ -144,6 +147,8 @@ export function parseChatPayload(payload: unknown): ChatResult {
     content: typeof message.content === "string" ? message.content : "",
     citations,
     model: data.model ?? "unknown",
+    finishReason: data.choices?.[0]?.finish_reason,
+    usage: data.usage,
     costUsd: typeof data.usage?.cost === "number" ? data.usage.cost : undefined,
   };
 }

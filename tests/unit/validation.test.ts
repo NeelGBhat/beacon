@@ -47,6 +47,23 @@ describe("validateModelOutput", () => {
     expect(result.ok && result.output.sections[0]).toMatchObject({ id: "market-size", heading: "Market size and growth" });
   });
 
+  it("rejects numbers in findings that are not in the cited excerpts", () => {
+    const excerpts = { S1: "Sales fell 46% to 234,000 units in 2025.", S2: "Three firms lead." };
+    const good = industryOutput({ keyFindings: [{ text: "Sales fell 46% to 234,000 units in 2025.", sourceIds: ["S1"], kind: "fact" }, { text: "Three firms lead.", sourceIds: ["S2"], kind: "fact" }], figures: [] });
+    expect(validateModelOutput(good, "industry", IDS, excerpts).ok).toBe(true);
+    const bad = industryOutput({ keyFindings: [{ text: "Sales fell 52% in 2025.", sourceIds: ["S1"], kind: "fact" }, { text: "Three firms lead.", sourceIds: ["S2"], kind: "fact" }], figures: [] });
+    const result = validateModelOutput(bad, "industry", IDS, excerpts);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.errors.join(" ")).toMatch(/"52"/);
+  });
+
+  it("requires a year on every figure", () => {
+    const output = industryOutput({ figures: [{ label: "Size", value: "5", unit: "USD billion", scope: "Global", sourceIds: ["S1"] }] });
+    const result = validateModelOutput(output, "industry", IDS);
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.errors.join(" ")).toMatch(/year/);
+  });
+
   it("requires sourced figures with units", () => {
     const output = industryOutput({ figures: [{ label: "Size", value: "5", unit: "", scope: "Global", sourceIds: [] }] });
     expect(validateModelOutput(output, "industry", IDS).ok).toBe(false);
@@ -71,6 +88,16 @@ describe("validateModelOutput", () => {
     const broken = { ...comparison, rows: [...comparison.rows, { criterion: "Ragged", cells: [{ value: "x", sourceIds: ["S1"] }] }] };
     expect(validateModelOutput({ ...base, comparison: broken }, "feature", IDS).ok).toBe(false);
     expect(validateModelOutput({ ...base, comparison: { columns: [], rows: [] } }, "feature", IDS).ok).toBe(false);
+  });
+
+  it("drops a redundant label column from the matrix", () => {
+    const sections = ["context", "positioning", "differentiators", "strengths-weaknesses", "perception", "underserved", "opportunities"].map((id) => ({
+      id, heading: id, format: "prose" as const, points: [{ text: "x", sourceIds: ["S1"], kind: "fact" as const }],
+    }));
+    const cell = { value: "Fast", sourceIds: ["S1"] };
+    const comparison = { columns: ["Criterion", "A", "B"], rows: ["Speed", "Price", "Scale"].map((criterion) => ({ criterion, cells: [cell, cell] })) };
+    const result = validateModelOutput(industryOutput({ sections, figures: [], comparison }), "differentiation", IDS);
+    expect(result.ok && result.output.comparison.columns).toEqual(["A", "B"]);
   });
 
   it("removes em dashes from generated prose", () => {

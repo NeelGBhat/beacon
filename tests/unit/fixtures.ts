@@ -25,9 +25,9 @@ export function industryOutput(overrides: Partial<ModelOutput> = {}): ModelOutpu
   };
 }
 
-export function chatResponse(content: string, annotations: unknown[] = []) {
+export function chatResponse(content: string, annotations: unknown[] = [], finishReason = "stop") {
   return new Response(
-    JSON.stringify({ model: "test/model", usage: { cost: 0.001 }, choices: [{ message: { role: "assistant", content, annotations } }] }),
+    JSON.stringify({ model: "test/model", usage: { cost: 0.001 }, choices: [{ finish_reason: finishReason, message: { role: "assistant", content, annotations } }] }),
     { status: 200, headers: { "Content-Type": "application/json" } },
   );
 }

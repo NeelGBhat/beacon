@@ -47,6 +47,10 @@ describe("sources", () => {
     const schema = modelOutputJsonSchema() as { additionalProperties: boolean; required: string[] };
     expect(schema.additionalProperties).toBe(false);
     expect(schema.required).toContain("keyFindings");
+    // Regression: the "format" property must survive keyword stripping.
+    const section = (schema as unknown as { properties: { sections: { items: { properties: Record<string, { enum?: string[] }>; required: string[] } } } }).properties.sections.items;
+    expect(section.properties.format.enum).toEqual(["prose", "list"]);
+    expect(Object.keys(section.properties).sort()).toEqual([...section.required].sort());
   });
 });
 
@@ -71,6 +75,15 @@ describe("runResearch", () => {
     expect(meta.repaired).toBe(true);
     expect(calls[3].model).toBe("fallback/model");
     expect(JSON.stringify(calls[3].messages)).toMatch(/S7/);
+  });
+
+  it("retries a truncated draft fresh on the fallback model with capped reasoning", async () => {
+    const truncated = () => chatResponse('{"title":"cut off', [], "length");
+    const { fetcher, calls } = fetcherFrom([retrieval, retrieval, truncated, () => chatResponse(JSON.stringify(industryOutput()))]);
+    const { meta } = await runResearch("industry", input, [], { settings, fetcher });
+    expect(meta.model).toBe("fallback/model");
+    expect(calls[2].reasoning).toEqual({ effort: "low", exclude: true });
+    expect((calls[3].messages as Array<{ role: string }>).some((m) => m.role === "assistant")).toBe(false);
   });
 
   it("refuses to return a brief that is still invalid after repair", async () => {

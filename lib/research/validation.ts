@@ -17,6 +17,8 @@ export function validateModelOutput(
   raw: unknown,
   type: ResearchType,
   sourceIds: readonly string[],
+  /** Source excerpts by ID. When given, numbers in key findings and figures must appear in a cited excerpt. */
+  excerpts?: Readonly<Record<string, string>>,
 ): ValidationResult {
   const parsed = modelOutputSchema.safeParse(raw);
   if (!parsed.success) {
@@ -45,7 +47,20 @@ export function validateModelOutput(
     }
   };
 
-  output.keyFindings.forEach((point, index) => checkPoint(point, `keyFindings[${index}]`));
+  const checkNumbers = (text: string, ids: string[], where: string) => {
+    if (!excerpts || ids.length === 0) return;
+    const evidence = ids.map((id) => excerpts[id] ?? "").join(" ").replace(/,(?=\d{3})/g, "");
+    for (const number of significantNumbers(text)) {
+      if (!evidence.includes(number)) {
+        errors.push(`${where} states "${number}", which does not appear in the cited source excerpts. Use the excerpt's exact figure or remove it.`);
+      }
+    }
+  };
+
+  output.keyFindings.forEach((point, index) => {
+    checkPoint(point, `keyFindings[${index}]`);
+    checkNumbers(point.text, point.sourceIds, `keyFindings[${index}]`);
+  });
 
   const byId = new Map(output.sections.map((section) => [section.id, section]));
   for (const required of config.sections) {
@@ -63,7 +78,14 @@ export function validateModelOutput(
     .filter((section): section is NonNullable<typeof section> => section !== null);
 
   if (config.figures) {
-    output.figures.forEach((figure, index) => checkIds(figure.sourceIds, `figures[${index}]`));
+    output.figures.forEach((figure, index) => {
+      checkIds(figure.sourceIds, `figures[${index}]`);
+      checkNumbers(figure.value, figure.sourceIds, `figures[${index}]`);
+      // A market size without a year cannot be compared or checked.
+      if (!/\b(19|20)\d{2}\b/.test(`${figure.label} ${figure.unit} ${figure.scope}`)) {
+        errors.push(`figures[${index}] ("${figure.label}") needs the year the estimate refers to, as stated by the source.`);
+      }
+    });
   } else {
     output.figures = [];
   }
@@ -71,7 +93,12 @@ export function validateModelOutput(
   if (config.comparison === "none") {
     output.comparison = { columns: [], rows: [] };
   } else {
-    const { columns, rows } = output.comparison;
+    // Models sometimes add a label column ("Criterion") on top of the row criteria. Drop it when every row is short by one.
+    const matrix = output.comparison;
+    if (matrix.rows.length > 0 && matrix.columns.length > 1 && matrix.rows.every((row) => row.cells.length === matrix.columns.length - 1)) {
+      matrix.columns = matrix.columns.slice(1);
+    }
+    const { columns, rows } = matrix;
     if (config.comparison === "required" && (columns.length < 2 || rows.length < 3)) {
       errors.push("The comparison matrix needs at least two products and three criteria.");
     }
@@ -103,6 +130,16 @@ export function validateModelOutput(
   }
 
   return errors.length ? { ok: false, errors: dedupe(errors).slice(0, 12) } : { ok: true, output };
+}
+
+/** Numbers worth checking: not years and not small counts that writers spell differently. */
+export function significantNumbers(text: string): string[] {
+  const matches = text.replace(/,(?=\d{3})/g, "").match(/\d+(?:\.\d+)?/g) ?? [];
+  return Array.from(new Set(matches)).filter((n) => {
+    const value = Number(n);
+    if (Number.isInteger(value) && value >= 1900 && value <= 2100) return false;
+    return value >= 10 || n.includes(".");
+  });
 }
 
 function isNotVerified(value: string) {

@@ -133,7 +133,8 @@ export const pointSchema = z.object({
 export const sectionSchema = z.object({
   id: z.string(),
   heading: z.string().min(1).max(120),
-  format: z.enum(["prose", "list"]),
+  // Presentation hint only, so an unexpected value falls back to prose instead of failing the brief.
+  format: z.enum(["prose", "list"]).catch("prose"),
   points: z.array(pointSchema).min(1).max(8),
 });
 

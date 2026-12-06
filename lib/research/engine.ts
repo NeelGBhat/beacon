@@ -38,7 +38,9 @@ export type ResearchMeta = {
 
 const RETRIEVAL_TIMEOUT_MS = 40_000;
 const SYNTHESIS_TIMEOUT_MS = 75_000;
-const SYNTHESIS_MAX_TOKENS = 6000;
+// Reasoning models spend output tokens thinking; effort "low" caps that share of the budget.
+const SYNTHESIS_MAX_TOKENS = 12_000;
+const REASONING = { effort: "low", exclude: true } as const;
 
 /**
  * The research pipeline: scope, one retrieval stage, one synthesis, validation,
@@ -73,7 +75,8 @@ export async function runResearch(
           model: settings.model,
           messages: buildRetrievalMessages(query),
           plugins: [{ id: "web", engine: settings.searchEngine, max_results: settings.maxResults }],
-          max_tokens: 600,
+          max_tokens: 800,
+          reasoning: REASONING,
           temperature: 0,
         },
         RETRIEVAL_TIMEOUT_MS,
@@ -99,6 +102,7 @@ export async function runResearch(
     );
   }
   const sourceIds = sources.map((s) => s.id);
+  const excerpts = Object.fromEntries(sources.map((s) => [s.id, s.excerpt]));
 
   // Stage C: structured synthesis.
   deps.onStage?.("synthesizing", { sourceCount: sources.length });
@@ -111,6 +115,7 @@ export async function runResearch(
       json_schema: { name: "research_brief", strict: true, schema: modelOutputJsonSchema() },
     },
     max_tokens: SYNTHESIS_MAX_TOKENS,
+    reasoning: REASONING,
     temperature: 0.2,
   });
 
@@ -127,21 +132,28 @@ export async function runResearch(
     first = track(await call(synthesisBody(settings.fallbackModel, messages), SYNTHESIS_TIMEOUT_MS));
   }
 
-  // Stage D: validation, then at most one repair.
+  // Stage D: validation, then at most one repair or fresh fallback call.
   deps.onStage?.("checking");
-  let result = validateModelOutput(parseJson(first.content), type, sourceIds);
+  const firstJson = parseJson(first.content);
+  let result = validateModelOutput(firstJson, type, sourceIds, excerpts);
   let repaired = false;
+  if (!result.ok) {
+    console.warn("[research] draft invalid", { model: first.model, finish: first.finishReason, chars: first.content.length, errors: result.errors });
+  }
   if (!result.ok && !usedFallback) {
     deps.onStage?.("repairing", { issues: result.errors.length });
     repaired = true;
     usedModel = settings.fallbackModel;
-    const repairMessages: ChatMessage[] = [
-      ...messages,
-      { role: "assistant", content: first.content.slice(0, 30_000) || "{}" },
-      buildRepairMessage(result.errors),
-    ];
-    const second = track(await call(synthesisBody(settings.fallbackModel, repairMessages), SYNTHESIS_TIMEOUT_MS));
-    result = validateModelOutput(parseJson(second.content), type, sourceIds);
+    // A truncated or unreadable draft cannot be repaired, so start fresh on the fallback model.
+    const unreadable = firstJson === null || first.finishReason === "length";
+    const retryMessages: ChatMessage[] = unreadable
+      ? messages
+      : [...messages, { role: "assistant", content: first.content.slice(0, 30_000) }, buildRepairMessage(result.errors)];
+    const second = track(await call(synthesisBody(settings.fallbackModel, retryMessages), SYNTHESIS_TIMEOUT_MS));
+    result = validateModelOutput(parseJson(second.content), type, sourceIds, excerpts);
+    if (!result.ok) {
+      console.warn("[research] retry invalid", { model: second.model, finish: second.finishReason, chars: second.content.length, errors: result.errors });
+    }
   }
   if (!result.ok) {
     throw new ProviderError(

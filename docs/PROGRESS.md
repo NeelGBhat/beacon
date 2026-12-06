@@ -9,3 +9,5 @@
 - Production build pass. e2e 21/21 after fixing port collision and a message bug.
 - Deployed to https://horizon-research-kappa.vercel.app; e2e 21/21 against production.
 - Visual QA pass 2 (citation order, matrix note). Docs, push and ZIP.
+- Key added by the user in Vercel. Live testing found four bugs (reasoning truncation, schema property stripping, matrix label column, figures without years); all fixed with regression tests.
+- All six workflows verified live on production; real browser run verified.
