@@ -66,3 +66,11 @@ The interface was rebuilt on a new design system (see DESIGN.md): a near-black s
 - Screens captured at 1440 x 900 and 390 x 844: home, scope form, refine open, generation in progress, live brief, comparison matrix, takeaways, Evidence Lens (side sheet and bottom sheet), library empty and filled, preferences, inline validation, provider error. No console errors.
 - Keyboard: focus rings visible on stage and paper; print emulation shows paper only, no controls.
 - `impeccable detect` design detector: no findings. An independent design review returned "fix" with eight material items; all were applied and recaptured (see PROGRESS.md).
+
+## Production verification (December 6, 2026)
+Deployed `main` (merge of PR #1 and PR #2) to https://horizon-research-kappa.vercel.app, which opens without a login.
+
+- Every route returns 200: home, a scope form, a sample brief and the library.
+- A live API request (product brief, Notion Calendar) streamed four stages and returned a live brief in about 16 seconds. It was written by Gemini 3.5 Flash from 12 retrieved sources, and every key finding cites source IDs.
+- A real browser on a phone viewport went from the home page through Competitive differentiation for "Linear": generation progress, a brief labelled "Live research" with 56 citation marks, and the Evidence Lens opening on a citation. No console errors.
+- Locally: 85 / 85 unit tests (four new tests cover the figure-bar scaling rules) and 21 / 21 Playwright tests.
