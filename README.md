@@ -66,6 +66,7 @@ Without a key, the six sample briefs and every other feature work; live generati
 | Name | Default | Purpose |
 | --- | --- | --- |
 | `OPENROUTER_API_KEY` | none | Required for live research. Use a dedicated key with a spending limit. |
+| `OPENROUTER_API_KEY2` | none | Optional rotated key. When set, it is used instead of `OPENROUTER_API_KEY`. |
 | `OPENROUTER_MODEL` | `google/gemini-3.5-flash` | Retrieval and synthesis model |
 | `OPENROUTER_FALLBACK_MODEL` | `anthropic/claude-sonnet-5` | One fallback or repair attempt |
 | `OPENROUTER_SEARCH_ENGINE` | `exa` | Web plugin engine |

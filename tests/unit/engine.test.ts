@@ -119,5 +119,8 @@ describe("runResearch", () => {
   it("requires an API key", () => {
     expect(() => readSettings({} as NodeJS.ProcessEnv)).toThrow(ProviderError);
     expect(readSettings({ OPENROUTER_API_KEY: "k" } as unknown as NodeJS.ProcessEnv).model).toBe("google/gemini-3.5-flash");
+    expect(readSettings({ OPENROUTER_API_KEY: "old", OPENROUTER_API_KEY2: "new" } as unknown as NodeJS.ProcessEnv).apiKey).toBe("new");
+    expect(readSettings({ OPENROUTER_API_KEY2: "new" } as unknown as NodeJS.ProcessEnv).apiKey).toBe("new");
+    expect(readSettings({ OPENROUTER_API_KEY: "k", OPENROUTER_API_KEY2: "  " } as unknown as NodeJS.ProcessEnv).apiKey).toBe("k");
   });
 });
