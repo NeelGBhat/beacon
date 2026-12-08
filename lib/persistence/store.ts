@@ -5,10 +5,10 @@ import { RESEARCH_TYPES, type ResearchType } from "@/lib/research/types";
 /** Versioned browser-local storage. Everything here belongs to the current browser only. */
 export const STORAGE_VERSION = 1;
 export const KEYS = {
-  library: "horizon:library",
-  feedback: "horizon:feedback",
-  preferences: "horizon:preferences",
-  schedules: "horizon:schedules",
+  library: "beacon:library",
+  feedback: "beacon:feedback",
+  preferences: "beacon:preferences",
+  schedules: "beacon:schedules",
 } as const;
 export const MAX_SAVED_BRIEFS = 40;
 
@@ -18,7 +18,7 @@ export function getStorage(): StorageLike | null {
   try {
     if (typeof window === "undefined") return null;
     const storage = window.localStorage;
-    const probe = "horizon:probe";
+    const probe = "beacon:probe";
     storage.setItem(probe, "1");
     storage.removeItem(probe);
     return storage;
@@ -62,7 +62,7 @@ function notify() {
 export function subscribe(listener: () => void) {
   listeners.add(listener);
   const onStorage = (event: StorageEvent) => {
-    if (event.key?.startsWith("horizon:")) listener();
+    if (event.key?.startsWith("beacon:")) listener();
   };
   if (typeof window !== "undefined") window.addEventListener("storage", onStorage);
   return () => {

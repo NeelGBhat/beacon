@@ -167,7 +167,7 @@ export function BriefView({ brief }: { brief: Brief }) {
             </dl>
             {brief.mode === "sample" ? (
               <p className="sample-note">
-                This is a sample brief, written ahead of time from public sources checked by hand. It shows what Horizon produces; it was not generated just now.{" "}
+                This is a sample brief, written ahead of time from public sources checked by hand. It shows what Beacon produces; it was not generated just now.{" "}
                 <Link className="no-print" href={`/research/${brief.type}`}>Run your own {config.label.toLowerCase()}</Link>
               </p>
             ) : null}
@@ -282,7 +282,7 @@ export function BriefView({ brief }: { brief: Brief }) {
               <ul className="points muted-points">
                 {brief.limitations.map((item, index) => <li key={index}>{item}</li>)}
               </ul>
-              <p className="fine-print">A citation shows which source supports a statement. It does not mean Horizon has verified the whole source.</p>
+              <p className="fine-print">A citation shows which source supports a statement. It does not mean Beacon has verified the whole source.</p>
             </section>
 
             <section id="sources" className="brief-section" aria-labelledby="sources-h">

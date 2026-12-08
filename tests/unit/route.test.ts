@@ -36,13 +36,13 @@ describe("POST /api/research", () => {
 
   it("requires the access code when one is configured", async () => {
     vi.stubEnv("OPENROUTER_API_KEY", "k");
-    vi.stubEnv("HORIZON_ACCESS_CODE", "secret");
+    vi.stubEnv("BEACON_ACCESS_CODE", "secret");
     expect((await post({ type: "industry", input: { market: "EVs" } })).status).toBe(401);
   });
 
   it("streams stages and a validated brief", async () => {
     vi.stubEnv("OPENROUTER_API_KEY", "k");
-    vi.stubEnv("HORIZON_ACCESS_CODE", "");
+    vi.stubEnv("BEACON_ACCESS_CODE", "");
     const responses = [chatResponse("r", ANNOTATIONS), chatResponse("r", ANNOTATIONS), chatResponse(JSON.stringify(industryOutput()))];
     vi.stubGlobal("fetch", vi.fn(async () => responses.shift()));
     const res = await post({ type: "industry", input: { market: "EVs" }, preferences: ["risks"] });

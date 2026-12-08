@@ -18,7 +18,7 @@ export default function PreferencesPage() {
       <header className="page-header">
         <h1 className="title-1">Preferences</h1>
         <p className="lede">
-          Your feedback on briefs turns on these preferences, and Horizon adds them as instructions to your next research requests. Nothing is used to retrain a model. Everything stays in this browser.
+          Your feedback on briefs turns on these preferences, and Beacon adds them as instructions to your next research requests. Nothing is used to retrain a model. Everything stays in this browser.
         </p>
       </header>
 

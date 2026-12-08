@@ -5,7 +5,7 @@ import { Icon } from "@/components/shared/Icon";
 import { useStored } from "@/components/shared/useStored";
 import { isDue, listSchedules } from "@/lib/persistence/store";
 
-/** The due-research check that runs when Horizon opens. Nothing runs in the background. */
+/** The due-research check that runs when Beacon opens. Nothing runs in the background. */
 export function DueSchedulesNotice() {
   const { value: due } = useStored(() => listSchedules().filter((schedule) => isDue(schedule)), []);
   if (due.length === 0) return null;

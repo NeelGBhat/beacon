@@ -18,7 +18,7 @@ export default function HomePage() {
       <section className="home-hero" aria-labelledby="home-title">
         <h1 id="home-title" className="display">What do you want to research?</h1>
         <p className="lede">
-          Pick a brief. Horizon searches public sources, writes a structured brief and links every finding to its evidence.
+          Pick a brief. Beacon searches public sources, writes a structured brief and links every finding to its evidence.
         </p>
       </section>
       <DueSchedulesNotice />
@@ -44,7 +44,7 @@ export default function HomePage() {
         <div className="method-head">
           <h2 id="method-title" className="title-2">How a brief is made</h2>
           <p>
-            Every live brief takes the same path in about 10 to 25 seconds. Nothing reaches the page unless it traces back to a source Horizon retrieved.
+            Every live brief takes the same path in about 10 to 25 seconds. Nothing reaches the page unless it traces back to a source Beacon retrieved.
           </p>
         </div>
         <MethodDiagram scope={scope} sources={publishers} totalSources={sample.sources.length} />

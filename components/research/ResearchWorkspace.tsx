@@ -22,8 +22,8 @@ import { RESEARCH_CONFIG, type ResearchType } from "@/lib/research/types";
 type Values = Record<string, string>;
 type Phase = { kind: "editing" } | { kind: "running"; stages: StageState } | { kind: "error"; error: ResearchClientError };
 
-const draftKey = (type: ResearchType) => `horizon:draft:${type}`;
-const ACCESS_KEY = "horizon:access";
+const draftKey = (type: ResearchType) => `beacon:draft:${type}`;
+const ACCESS_KEY = "beacon:access";
 
 function readSession(key: string): string | null {
   try {

@@ -1,10 +1,10 @@
-# Horizon
+# Beacon
 
 **Turn product questions into clear, evidence-backed decisions.**
 
-Horizon is a research workstation for product managers. Pick one of six research types, describe the scope, and Horizon searches public sources, writes a structured brief from that evidence only, and links every finding to the source that supports it.
+Beacon is a research workstation for product managers. Pick one of six research types, describe the scope, and Beacon searches public sources, writes a structured brief from that evidence only, and links every finding to the source that supports it.
 
-Academic prototype. Public demo: https://horizon-research-kappa.vercel.app
+Academic prototype.
 
 ## The six research types
 
@@ -35,7 +35,7 @@ Scope (Zod)  ->  Retrieval  ->  Synthesis  ->  Validation  ->  Brief
 4. **Validation.** Every cited ID must exist in the evidence set, facts must cite something, numbers in key findings and figures must appear in the cited excerpts, figures need a year, required sections must be present, comparison rows must match their columns, figures need units and sources. Unsourced matrix cells become "Not verified". One repair call is allowed; if it still fails, nothing is shown (`lib/research/validation.ts`, `lib/research/engine.ts`).
 5. **Presentation.** Citations open the **Evidence Lens**: title, publisher, dates, the excerpt (labelled as a search snippet or a hand-checked sample excerpt), every claim in the brief that cites it, and a link to the original.
 
-A citation shows which retrieved source supports a statement. It is not a guarantee the statement is correct, and Horizon does not read full pages during live research.
+A citation shows which retrieved source supports a statement. It is not a guarantee the statement is correct, and Beacon does not read full pages during live research.
 
 ## Sample vs live research
 
@@ -47,7 +47,7 @@ A citation shows which retrieved source supports a statement. It is not a guaran
 All stored in the current browser (`lib/persistence/store.ts`, versioned, malformed data ignored):
 - **Library**: live briefs are saved automatically; search, filter, reopen, delete with confirmation.
 - **Feedback**: "More like this" / "Less detail" on sections and Helpful / Not helpful with a note on the brief. Feedback maps to five saved research preferences (more comparison, more customer evidence, more practical recommendations, shorter summaries, more risk emphasis) that are sent with the next request. Inspect and reset on `/preferences`. Nothing retrains a model.
-- **Scheduled research**: save a scope with a weekly, two-weekly or monthly frequency, see the next due date, edit, remove, or run now. Horizon checks for due schedules when it opens. **It does not run anything while the app is closed.**
+- **Scheduled research**: save a scope with a weekly, two-weekly or monthly frequency, see the next due date, edit, remove, or run now. Beacon checks for due schedules when it opens. **It does not run anything while the app is closed.**
 
 ## Running locally
 
@@ -71,9 +71,9 @@ Without a key, the six sample briefs and every other feature work; live generati
 | `OPENROUTER_FALLBACK_MODEL` | `anthropic/claude-sonnet-5` | One fallback or repair attempt |
 | `OPENROUTER_SEARCH_ENGINE` | `exa` | Web plugin engine |
 | `OPENROUTER_SEARCH_RESULTS` | `6` | Results per search query (2 to 10) |
-| `HORIZON_ACCESS_CODE` | empty | If set, live research asks for this code. Samples never do. |
-| `HORIZON_RATE_LIMIT_PER_IP` | `6` | Live requests per IP per 10 minutes, per server instance |
-| `HORIZON_DAILY_LIMIT` | `40` | Live requests per day, per server instance |
+| `BEACON_ACCESS_CODE` | empty | If set, live research asks for this code. Samples never do. |
+| `BEACON_RATE_LIMIT_PER_IP` | `6` | Live requests per IP per 10 minutes, per server instance |
+| `BEACON_DAILY_LIMIT` | `40` | Live requests per day, per server instance |
 
 ## Commands
 
@@ -89,7 +89,7 @@ npm run check       # typecheck + lint + unit tests
 ## Deploying to Vercel
 
 ```bash
-vercel link                                   # or use the existing horizon-research project
+vercel link
 vercel env add OPENROUTER_API_KEY production  # paste the key at the prompt
 vercel --prod
 ```
@@ -120,7 +120,7 @@ docs/                       audit, plan, design system, editorial guide, demo gu
 
 ## Known limitations
 
-- Live research quality depends on what the search engine returns; Horizon sees snippets, not full pages. Numbers are checked against cited excerpts; non-numeric wording is not.
+- Live research quality depends on what the search engine returns; Beacon sees snippets, not full pages. Numbers are checked against cited excerpts; non-numeric wording is not.
 - Rate limiting is in-memory per instance. The OpenRouter spending cap is the real cost control.
 - Library, feedback and schedules live in one browser and are not shareable. There are no accounts.
 - Scheduling is a reminder system, not background automation.

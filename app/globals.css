@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Horizon design system. A near-black stage holds the work; briefs arrive as warm paper.
+/* Beacon design system. A near-black stage holds the work; briefs arrive as warm paper.
    Cal Sans display, Inter text, continuous-corner rectangles (never capsules), red reserved
    for evidence. See docs/DESIGN_SYSTEM.md. */
 
@@ -453,7 +453,7 @@ select option { background: var(--stage-1); color: var(--light); }
 .notice::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--light); }
 
 /* ------------------------------------------------------------------ */
-/* The horizon line: Horizon's one signature                            */
+/* The horizon line: Beacon's one signature                            */
 /* ------------------------------------------------------------------ */
 .horizon-line {
   --progress: 0.36;

@@ -3,7 +3,7 @@
 Open the public URL (see README). No account or setup is needed.
 
 ## 1. The problem (30 s)
-Product managers make decisions from scattered sources: vendor pages, analyst estimates, reviews, news. Chat tools answer fast but rarely show where a claim came from. Horizon structures the question, gathers public evidence, and shows its sources for every finding.
+Product managers make decisions from scattered sources: vendor pages, analyst estimates, reviews, news. Chat tools answer fast but rarely show where a claim came from. Beacon structures the question, gathers public evidence, and shows its sources for every finding.
 
 ## 2. Six workflows (30 s)
 On the home screen, point to the six numbered research types. Each has its own form and its own brief structure: market figures for industries, a comparison matrix for features, opportunity cards for problem spaces.
@@ -17,7 +17,7 @@ Open **01 Industry brief**. Click the example **Electric vehicles**. Show that o
 Click **Generate brief**. The progress list shows real server stages: reviewing scope, finding sources (with the count found), preparing the brief, checking references. Live research usually takes 10 to 25 seconds; talk through step 4 while it runs.
 
 ## 4. How evidence becomes a brief (45 s)
-Two web searches return sources with URLs and snippets. The model writes only from those sources and must cite them by ID. Horizon rejects any citation to a source it did not retrieve, checks every required section, and allows one correction attempt. If the draft still fails, the user sees an error, not unverified research.
+Two web searches return sources with URLs and snippets. The model writes only from those sources and must cite them by ID. Beacon rejects any citation to a source it did not retrieve, checks every required section, and allows one correction attempt. If the draft still fails, the user sees an error, not unverified research.
 
 ## 5. Trace a finding (45 s)
 In the brief, click a citation number. The **Evidence Lens** shows the source title, publisher, dates, the snippet, and every other claim in the brief that cites the same source. Point out the label saying it is a search snippet, not a full-page read. Note "Analysis" and "Hypothesis" tags on interpretive statements.

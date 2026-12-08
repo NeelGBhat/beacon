@@ -25,7 +25,7 @@ export default function ScheduledPage() {
       <header className="page-header">
         <h1 className="title-1">Scheduled</h1>
         <p className="lede">
-          Save a research definition and how often you want it refreshed. This prototype keeps schedules in your browser and flags them when they are due. It does not run research while Horizon is closed.
+          Save a research definition and how often you want it refreshed. This prototype keeps schedules in your browser and flags them when they are due. It does not run research while Beacon is closed.
         </p>
       </header>
 

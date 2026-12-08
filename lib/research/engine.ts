@@ -98,7 +98,7 @@ export async function runResearch(
   if (sources.length < 2) {
     throw new ProviderError(
       "no_sources",
-      "Horizon could not find enough public sources for this scope. Try a broader or more common name.",
+      "Beacon could not find enough public sources for this scope. Try a broader or more common name.",
     );
   }
   const sourceIds = sources.map((s) => s.id);
@@ -158,7 +158,7 @@ export async function runResearch(
   if (!result.ok) {
     throw new ProviderError(
       "validation",
-      "The draft brief did not pass Horizon's citation checks, so it was not shown. Try again.",
+      "The draft brief did not pass Beacon's citation checks, so it was not shown. Try again.",
     );
   }
 

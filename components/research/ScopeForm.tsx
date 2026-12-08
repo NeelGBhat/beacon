@@ -141,7 +141,7 @@ export function ScopeForm({ type, values, errors, onChange, onSubmit, onSchedule
             {scheduleMessage ? (
               <>{scheduleMessage} <Link href="/scheduled">View schedules</Link></>
             ) : (
-              "Schedules are saved in this browser. Horizon reminds you when one is due; it does not run while the app is closed."
+              "Schedules are saved in this browser. Beacon reminds you when one is due; it does not run while the app is closed."
             )}
           </p>
         </div>

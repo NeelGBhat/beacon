@@ -1,5 +1,5 @@
 ---
-name: Horizon
+name: Beacon
 description: Evidence-first product research briefs. A dark instrument that hands you a paper document.
 colors:
   stage: "#0a0b0c"
@@ -195,13 +195,13 @@ components:
     padding: "0 28px 40px"
 ---
 
-# Design System: Horizon
+# Design System: Beacon
 
 ## Overview
 
 **Creative North Star: "The Dark Instrument and the Paper Document"**
 
-Horizon is a near-black working stage that hands you a warm paper sheet. Everything you operate (choosing a research type, defining scope, watching the research run, filing briefs, setting schedules) happens on the stage in Apple-native forms: inset grouped lists, a segmented control, an opaque top bar that becomes a bottom tab bar on phones. Every brief arrives as paper rising over that stage, and evidence opens as a dark sheet over the paper. Three materials, stacked in one order: stage, paper, lens.
+Beacon is a near-black working stage that hands you a warm paper sheet. Everything you operate (choosing a research type, defining scope, watching the research run, filing briefs, setting schedules) happens on the stage in Apple-native forms: inset grouped lists, a segmented control, an opaque top bar that becomes a bottom tab bar on phones. Every brief arrives as paper rising over that stage, and evidence opens as a dark sheet over the paper. Three materials, stacked in one order: stage, paper, lens.
 
 The stage carries a fine static fractal grain (3.5% alpha) and raises surfaces by tone, not by shadow: stage, then graphite steps, then hairlines at 8% and 15% white. Paper is the only light surface in the system and is reserved for the document a PM keeps, prints and pastes. Red is the evidence mark: citations and the research progress light. Its rarity is how a reader learns that red means "checkable".
 
@@ -325,13 +325,13 @@ Apple's inset grouped list on the stage.
 Emphasis choice in the scope form. Graphite track (11 px radius, 3 px padding), 32 px segments at 8 px radius, the selected thumb raised in #33373b with its soft shadow. Stacks into a three-column grid on phones.
 
 ### Navigation
-- **Desktop:** opaque stage header (56 px) with the wordmark (sun-on-horizon mark plus "Horizon" in Cal Sans 19 px) and four text links at 14 px weight 500; the current page sits in a stage-2 rounded rectangle.
+- **Desktop:** opaque stage header (56 px) with the wordmark (sun-on-horizon mark plus "Beacon" in Cal Sans 19 px) and four text links at 14 px weight 500; the current page sits in a stage-2 rounded rectangle.
 - **Phone:** the header centers the wordmark (50 px) and the nav moves into a fixed bottom tab bar: four equal columns, a 22 px drawn icon over a 10.5 px label, faint at rest, light when current, icon presses to 0.9.
 
 ### Citation Chip
 The evidence mark on paper: a 19 px rounded rectangle (6 px radius) of red-wash with red-ink tabular numerals, inverting to a solid red-ink chip with white text on hover. Clicking opens the Evidence Lens at that source.
 
-### The Horizon Line (signature)
+### The Beacon Line (signature)
 A single 1 px strong hairline. Its lit portion is a gradient from transparent to evidence red to a warm #ff8f73, ending in a small sun (9 px, #ffd9cc with a red halo). It appears only while research runs: its width tracks progress (1100 ms out-expo) and a white scan travels along it. Under reduced motion it holds still at its value.
 
 ### Paper Sheet

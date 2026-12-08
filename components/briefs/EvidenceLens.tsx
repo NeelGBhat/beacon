@@ -133,7 +133,7 @@ export function EvidenceLens({ brief, sourceId, citedBy, onNavigate, onClose }: 
               <figcaption>
                 {source.excerptKind === "curated"
                   ? "Excerpt from the source page, checked by hand for this sample"
-                  : "Search snippet returned with this result. Horizon did not read the full page."}
+                  : "Search snippet returned with this result. Beacon did not read the full page."}
               </figcaption>
               {source.excerpt ? <blockquote>{source.excerpt}</blockquote> : <p className="muted">The search service returned no excerpt for this source.</p>}
             </figure>

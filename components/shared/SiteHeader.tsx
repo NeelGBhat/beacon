@@ -11,7 +11,7 @@ const NAV: { href: string; label: string; icon: IconName; match: (p: string) => 
   { href: "/preferences", label: "Preferences", icon: "preferences", match: (p) => p.startsWith("/preferences") },
 ];
 
-/** The Horizon mark: a sun resting on the horizon line. */
+/** The Beacon mark: a sun resting on the horizon line. */
 export function Mark({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="mark">
@@ -26,9 +26,9 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link className="wordmark" href="/" aria-label="Horizon home">
+        <Link className="wordmark" href="/" aria-label="Beacon home">
           <Mark />
-          <span>Horizon</span>
+          <span>Beacon</span>
         </Link>
         <nav aria-label="Primary" className="site-nav-wrap">
           <ul className="site-nav">

@@ -27,7 +27,7 @@ export async function requestResearch(
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(options.accessCode ? { "x-horizon-access": options.accessCode } : {}),
+        ...(options.accessCode ? { "x-beacon-access": options.accessCode } : {}),
       },
       body: JSON.stringify(body),
       signal: options.signal,
@@ -35,7 +35,7 @@ export async function requestResearch(
   } catch (error) {
     if (options.signal?.aborted) throw new ResearchClientError("cancelled", "Research cancelled.", true);
     void error;
-    throw new ResearchClientError("network", "Horizon could not reach the server. Check your connection and try again.");
+    throw new ResearchClientError("network", "Beacon could not reach the server. Check your connection and try again.");
   }
 
   if (!response.ok || !response.body) {

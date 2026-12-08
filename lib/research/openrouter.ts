@@ -48,7 +48,7 @@ export function readSettings(env: NodeJS.ProcessEnv = process.env): ResearchSett
     fallbackModel: env.OPENROUTER_FALLBACK_MODEL?.trim() || "anthropic/claude-sonnet-5",
     searchEngine: env.OPENROUTER_SEARCH_ENGINE?.trim() || "exa",
     maxResults: clampInt(env.OPENROUTER_SEARCH_RESULTS, 6, 2, 10),
-    appUrl: env.NEXT_PUBLIC_SITE_URL?.trim() || "https://horizon-research.vercel.app",
+    appUrl: env.NEXT_PUBLIC_SITE_URL?.trim() || "https://github.com/NeelGBhat/beacon",
   };
 }
 
@@ -90,7 +90,7 @@ export async function callOpenRouter(
         Authorization: `Bearer ${settings.apiKey}`,
         "Content-Type": "application/json",
         "HTTP-Referer": settings.appUrl,
-        "X-Title": "Horizon",
+        "X-Title": "Beacon",
       },
       body: JSON.stringify({ ...body, usage: { include: true } }),
       signal,

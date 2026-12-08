@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-06T01:11:22.177796+00:00",
-  "title": "Design System: Horizon",
+  "title": "Design System: Beacon",
   "extensions": {
     "colorMeta": {
       "stage": {
@@ -337,7 +337,7 @@
       "kind": "nav",
       "refersTo": "nav-item-active",
       "description": "Opaque stage header with wordmark and four links; becomes a bottom tab bar on phones.",
-      "html": "<header class=\"ds-nav\"><a class=\"ds-wordmark\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M5.5 15a6.5 6.5 0 0 1 13 0z\" fill=\"currentColor\"/><path d=\"M2.5 17.75h19\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>Horizon</a><nav><a href=\"#\" aria-current=\"page\">New research</a><a href=\"#\">Library</a><a href=\"#\">Scheduled</a><a href=\"#\">Preferences</a></nav></header>",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-wordmark\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M5.5 15a6.5 6.5 0 0 1 13 0z\" fill=\"currentColor\"/><path d=\"M2.5 17.75h19\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>Beacon</a><nav><a href=\"#\" aria-current=\"page\">New research</a><a href=\"#\">Library</a><a href=\"#\">Scheduled</a><a href=\"#\">Preferences</a></nav></header>",
       "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 56px; padding: 0 24px; background: var(--stage, #0a0b0c); border-bottom: 1px solid var(--hair, rgb(255 255 255 / 0.08)); } .ds-wordmark { display: inline-flex; align-items: center; gap: 9px; color: var(--light, #eceee9); text-decoration: none; font-family: 'Cal Sans', Inter, sans-serif; font-size: 19px; letter-spacing: -0.01em; } .ds-nav nav { display: flex; gap: 2px; } .ds-nav nav a { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border-radius: 9px; color: var(--dim, #a9b0ab); text-decoration: none; font-family: Inter, sans-serif; font-size: 14px; font-weight: 500; transition: color 160ms ease, background-color 160ms ease; } .ds-nav nav a:hover { color: var(--light, #eceee9); } .ds-nav nav a[aria-current=page] { color: var(--light, #eceee9); background: var(--stage-2, #1a1c1e); } .ds-nav a:focus-visible { outline: 2px solid var(--light, #eceee9); outline-offset: 2px; }"
     },
     {
@@ -349,7 +349,7 @@
       "css": ".ds-paper { max-width: 520px; padding: 24px 28px; border-radius: 18px; background: var(--paper, #f4f1ea); color: var(--ink, #141a17); font-family: Inter, sans-serif; font-size: 18px; line-height: 1.55; letter-spacing: -0.015em; } .ds-paper p { margin: 0; } .ds-cites { display: inline-flex; gap: 3px; margin-left: 5px; vertical-align: 2px; } .ds-cite { min-width: 20px; height: 19px; padding: 0 5px; border: 0; border-radius: 6px; background: var(--red-wash, rgb(179 19 46 / 0.08)); color: var(--red-ink, #b3132e); font-family: Inter, sans-serif; font-size: 11.5px; font-weight: 650; line-height: 19px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-cite:hover { background: var(--red-ink, #b3132e); color: #fff; } .ds-cite:active { transform: scale(0.92); } .ds-cite:focus-visible { outline: 2px solid var(--ink, #141a17); outline-offset: 2px; }"
     },
     {
-      "name": "Horizon Line",
+      "name": "Beacon Line",
       "kind": "custom",
       "refersTo": "horizon-line",
       "description": "The signature: a hairline whose light marks research progress.",
@@ -367,7 +367,7 @@
   ],
   "narrative": {
     "northStar": "The Dark Instrument and the Paper Document",
-    "overview": "Horizon is a near-black working stage that hands you a warm paper sheet. Everything you operate (choosing a research type, defining scope, watching the research run, filing briefs, setting schedules) happens on the stage in Apple-native forms: inset grouped lists, a segmented control, an opaque top bar that becomes a bottom tab bar on phones. Every brief arrives as paper rising over that stage, and evidence opens as a dark sheet over the paper. Three materials, stacked in one order: stage, paper, lens.\n\nThe stage carries a fine static fractal grain (3.5% alpha) and raises surfaces by tone, not by shadow: stage, then graphite steps, then hairlines at 8% and 15% white. Paper is the only light surface in the system and is reserved for the document a PM keeps, prints and pastes. Red is the evidence mark: citations and the research progress light. Its rarity is how a reader learns that red means \"checkable\".\n\nDensity is Apple Settings density: 20 px row insets, 42 px controls, generous page air around tight lists. Motion is short and physical: routes rise and unblur, the sheet rises on a drawer curve while the stage dims, controls press to 0.97. Reduced motion, reduced transparency and increased contrast all have explicit fallbacks.",
+    "overview": "Beacon is a near-black working stage that hands you a warm paper sheet. Everything you operate (choosing a research type, defining scope, watching the research run, filing briefs, setting schedules) happens on the stage in Apple-native forms: inset grouped lists, a segmented control, an opaque top bar that becomes a bottom tab bar on phones. Every brief arrives as paper rising over that stage, and evidence opens as a dark sheet over the paper. Three materials, stacked in one order: stage, paper, lens.\n\nThe stage carries a fine static fractal grain (3.5% alpha) and raises surfaces by tone, not by shadow: stage, then graphite steps, then hairlines at 8% and 15% white. Paper is the only light surface in the system and is reserved for the document a PM keeps, prints and pastes. Red is the evidence mark: citations and the research progress light. Its rarity is how a reader learns that red means \"checkable\".\n\nDensity is Apple Settings density: 20 px row insets, 42 px controls, generous page air around tight lists. Motion is short and physical: routes rise and unblur, the sheet rises on a drawer curve while the stage dims, controls press to 0.97. Reduced motion, reduced transparency and increased contrast all have explicit fallbacks.",
     "keyCharacteristics": [
       "Near-black grained stage (stage) with tonal graphite surfaces and white hairlines; no decorative gradients.",
       "Warm paper sheet with green-black ink for every brief; the paper is also the print output.",

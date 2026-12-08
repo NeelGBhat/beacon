@@ -67,7 +67,7 @@ export const RESEARCH_CONFIG: Record<ResearchType, ResearchTypeConfig> = {
     number: "01",
     label: "Industry brief",
     description: "Size a market, map its players and see the forces moving it.",
-    formIntro: "Name a market. Horizon gathers public evidence on its size, players, buyers and direction.",
+    formIntro: "Name a market. Beacon gathers public evidence on its size, players, buyers and direction.",
     fields: [
       { name: "market", label: "Industry or market", placeholder: "Wearable health technology", required: true },
       { name: "geography", label: "Geography", placeholder: "United States" },
@@ -97,7 +97,7 @@ export const RESEARCH_CONFIG: Record<ResearchType, ResearchTypeConfig> = {
     number: "02",
     label: "Product brief",
     description: "Understand what a product does, who buys it and what they say.",
-    formIntro: "Name a company and one of its products. Horizon separates the company's claims from customer evidence.",
+    formIntro: "Name a company and one of its products. Beacon separates the company's claims from customer evidence.",
     fields: [
       { name: "company", label: "Company", placeholder: "Oura", required: true },
       { name: "product", label: "Product", placeholder: "Oura Ring", required: true },
@@ -128,7 +128,7 @@ export const RESEARCH_CONFIG: Record<ResearchType, ResearchTypeConfig> = {
     number: "03",
     label: "Company brief",
     description: "See how a company makes money, where it competes and where it is heading.",
-    formIntro: "Name a company. Horizon summarizes its business, products and public strategy from published sources.",
+    formIntro: "Name a company. Beacon summarizes its business, products and public strategy from published sources.",
     fields: [
       { name: "company", label: "Company", placeholder: "Airbnb", required: true },
       { name: "geography", label: "Geography", placeholder: "Global" },
@@ -159,7 +159,7 @@ export const RESEARCH_CONFIG: Record<ResearchType, ResearchTypeConfig> = {
     number: "04",
     label: "Feature comparison",
     description: "Compare how competing products handle the same capability.",
-    formIntro: "Name a feature or capability. Add products to compare, or let Horizon find the relevant ones.",
+    formIntro: "Name a feature or capability. Add products to compare, or let Beacon find the relevant ones.",
     fields: [
       { name: "feature", label: "Feature or capability", placeholder: "Foldable phone displays", required: true },
       { name: "products", label: "Products to compare", placeholder: "Samsung Galaxy Z Fold, Google Pixel Fold", list: true, hint: "Separate with commas. Up to five." },
@@ -188,7 +188,7 @@ export const RESEARCH_CONFIG: Record<ResearchType, ResearchTypeConfig> = {
     number: "05",
     label: "Competitive differentiation",
     description: "Find where a product stands apart and where rivals are ahead.",
-    formIntro: "Name a company or product. Horizon compares it with alternatives and separates evidence from hypotheses.",
+    formIntro: "Name a company or product. Beacon compares it with alternatives and separates evidence from hypotheses.",
     fields: [
       { name: "subject", label: "Company or product", placeholder: "Notion", required: true },
       { name: "competitors", label: "Competitors", placeholder: "Coda, Confluence", list: true, hint: "Separate with commas. Up to five." },
@@ -218,7 +218,7 @@ export const RESEARCH_CONFIG: Record<ResearchType, ResearchTypeConfig> = {
     number: "06",
     label: "Opportunity brief",
     description: "Test whether a customer problem is worth building for.",
-    formIntro: "Describe a market, customer problem or opportunity area. Horizon looks for evidence of unmet needs.",
+    formIntro: "Describe a market, customer problem or opportunity area. Beacon looks for evidence of unmet needs.",
     fields: [
       { name: "area", label: "Market, problem or opportunity", placeholder: "Research workflows for small product teams", required: true },
       { name: "users", label: "Target users", placeholder: "Product managers at startups" },

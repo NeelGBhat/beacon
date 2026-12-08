@@ -20,7 +20,7 @@ const text = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Horizon · Product research briefs", template: "%s · Horizon" },
+  title: { default: "Beacon · Product research briefs", template: "%s · Beacon" },
   description: "Turn product questions into clear, evidence-backed decisions.",
 };
 
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <main id="main" tabIndex={-1}>{children}</main>
         <footer className="site-footer">
-          <p>Horizon is an academic prototype. Briefs summarize public sources and should be checked before decisions are made.</p>
+          <p>Beacon is an academic prototype. Briefs summarize public sources and should be checked before decisions are made.</p>
         </footer>
       </body>
     </html>

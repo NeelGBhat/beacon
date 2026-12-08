@@ -10,9 +10,9 @@ export const maxDuration = 180;
 const MAX_BODY_BYTES = 8_000;
 
 const limiter = createRateLimiter({
-  perKey: Number(process.env.HORIZON_RATE_LIMIT_PER_IP) || 6,
+  perKey: Number(process.env.BEACON_RATE_LIMIT_PER_IP) || 6,
   windowMs: 10 * 60 * 1000,
-  dailyTotal: Number(process.env.HORIZON_DAILY_LIMIT) || 40,
+  dailyTotal: Number(process.env.BEACON_DAILY_LIMIT) || 40,
 });
 
 export type StreamEvent =
@@ -60,8 +60,8 @@ export async function POST(request: Request) {
     return json(503, { code: e.code, message: e.message });
   }
 
-  const accessCode = process.env.HORIZON_ACCESS_CODE?.trim();
-  if (accessCode && !accessCodeMatches(request.headers.get("x-horizon-access"), accessCode)) {
+  const accessCode = process.env.BEACON_ACCESS_CODE?.trim();
+  if (accessCode && !accessCodeMatches(request.headers.get("x-beacon-access"), accessCode)) {
     return json(401, { code: "access_code", message: "Enter the demo access code to run live research." });
   }
 
