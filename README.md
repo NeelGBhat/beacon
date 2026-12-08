@@ -6,6 +6,16 @@ Beacon is a research workstation for product managers. Pick one of six research 
 
 Academic prototype.
 
+## Screenshots
+
+![Home: pick one of six research types](docs/screenshots/home.png)
+
+| Scope a brief | Read the result |
+| :---: | :---: |
+| ![Industry brief form](docs/screenshots/research-form.png) | ![Sample industry brief with sources](docs/screenshots/sample-brief.png) |
+
+<p align="center"><img src="docs/screenshots/mobile-home.png" alt="Beacon on mobile" width="260"></p>
+
 ## The six research types
 
 | | Type | Input | Central output |
